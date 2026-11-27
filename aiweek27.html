@@ -1,0 +1,541 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><style>html,body{margin:0;height:100%;background:#000}</style></head><body>
+<title>AI WEEK27 웹 시안</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<style>
+/* Layout: one black screen; the pattern field fills it and the white logo sits in the optical centre. */
+:root{ --bg:#000; --fg:#fff; --muted:rgba(255,255,255,.55); --line:rgba(255,255,255,.22); --green:#00E45F; color-scheme:dark; }
+html,body{height:100%;background:var(--bg);color:var(--fg);overflow:hidden}
+.stage{position:fixed;inset:0;cursor:crosshair}
+.logo{position:absolute;left:50%;top:47%;transform:translate(-50%,-50%);z-index:1;
+  width:min(40.85vw,74.1vh);aspect-ratio:1633.86/316.385;height:auto;display:block;pointer-events:none}
+/* glassmorphism: the patterns behind are blurred and brightened only inside the letter shapes, then a thin translucent fill + edge light sit on top */
+.logo .glass{position:absolute;inset:0;background:rgba(255,255,255,.7);
+  -webkit-backdrop-filter:blur(6px) saturate(2.2) brightness(1.9);backdrop-filter:blur(6px) saturate(2.2) brightness(1.9);
+  -webkit-mask:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%201633.86%20316.385%22%3E%3Cpath%20fill%3D%22%23fff%22%20fill-rule%3D%22evenodd%22%20d%3D%22M300.45%20312.82L351.82%20312.82L351.82%203.59L300.45%203.59ZM642.52%20251.25C642.52%20256.45%20640.46%20261.11%20636.41%20265.12C632.41%20269.07%20627.68%20270.91%20621.53%20270.91C615.38%20270.91%20610.65%20269.07%20606.52%20265.00C602.16%20261.12%20600.04%20256.62%20600.04%20251.25L600.04%203.59L548.67%203.59L548.67%20251.25C548.67%20256.45%20546.61%20261.11%20542.56%20265.12C538.56%20269.07%20533.83%20270.91%20527.68%20270.91C521.53%20270.91%20516.80%20269.07%20512.68%20265.00C508.31%20261.12%20506.19%20256.62%20506.19%20251.25L506.19%203.59L454.82%203.59L454.82%20249.92C454.82%20262.51%20458.02%20273.88%20464.35%20283.72C470.53%20293.35%20479.34%20301.35%20490.55%20307.52C501.38%20313.49%20513.37%20316.39%20527.68%20316.39C541.81%20316.39%20554.15%20313.39%20564.36%20307.49C567.67%20305.58%20570.90%20303.36%20574.18%20300.75C577.57%20303.39%20580.93%20305.62%20584.40%20307.52C595.23%20313.49%20607.21%20316.39%20621.53%20316.39C635.66%20316.39%20648.00%20313.39%20658.21%20307.49C669.16%20301.16%20677.79%20293.17%20683.89%20283.67C690.37%20273.11%20693.38%20262.38%20693.38%20249.92L693.38%203.59L642.52%203.59ZM776.35%2070.95C776.35%2064.59%20778.74%2059.03%20783.45%2054.43C787.63%2050.33%20794.17%2048.17%20802.36%2048.17L838.08%2048.17L838.08%203.59L794.33%203.59C780.41%203.59%20768.77%206.19%20758.74%2011.54C748.30%2017.12%20739.82%2024.66%20733.48%2034.06C727.51%2043.72%20724.48%2054.63%20724.48%2066.49L724.48%20312.62L838.58%20312.82L838.58%20268.23L776.35%20268.23L776.35%20135.98L838.58%20135.98L838.58%2091.41L776.35%2091.41ZM919.55%2070.95C919.55%2064.59%20921.93%2059.03%20926.64%2054.43C930.83%2050.33%20937.37%2048.17%20945.55%2048.17L981.27%2048.17L981.27%203.59L937.52%203.59C923.61%203.59%20911.96%206.19%20901.94%2011.54C891.49%2017.12%20883.01%2024.66%20876.67%2034.06C870.70%2043.72%20867.67%2054.63%20867.67%2066.49L867.67%20312.62L981.78%20312.82L981.78%20268.23L919.55%20268.23L919.55%20135.98L981.78%20135.98L981.78%2091.41L919.55%2091.41ZM1152.44%203.59L1098.36%203.59L1061.74%2077.54L1061.74%203.59L1010.37%203.59L1010.37%20312.82L1061.74%20312.82L1061.74%20160.78L1136.15%20311.09L1137.51%20312.82L1193.61%20312.82L1096.76%20116.84ZM1387.61%20120.09C1392.13%20111.55%201395.48%20103.49%201397.86%2095.47C1400.57%2086.31%201402.00%2076.75%201402.00%2067.81C1402.00%2058.66%201399.94%2049.16%201396.12%2040.92C1392.46%2034.01%201387.73%2026.06%201380.47%2019.61C1373.87%2013.25%201365.85%208.23%201357.36%205.12C1348.63%201.72%201339.30%200.00%201329.64%200.00C1319.23%200.00%201310.02%201.52%201301.47%204.65C1291.92%208.15%201284.37%2012.43%201278.40%2017.74C1272.15%2023.30%201266.87%2030.26%201263.09%2037.95C1259.13%2046.50%201257.28%2054.43%201257.28%2062.90L1257.28%2066.00L1306.64%2066.00L1306.64%2062.90C1306.64%2058.82%201307.61%2055.46%201309.47%2052.79C1311.92%2049.75%201314.66%2047.44%201318.10%2045.53C1321.73%2043.51%201324.75%2042.80%201329.64%2042.80C1334.30%2042.80%201338.30%2043.84%201341.53%2045.89C1344.63%2047.85%201347.34%2050.68%201349.60%2054.28C1351.82%2057.83%201352.64%2061.26%201352.64%2066.92C1352.64%2072.76%201351.69%2078.25%201349.80%2083.31C1347.97%2088.59%201345.62%2094.16%201342.42%20100.81L1239.97%20309.81L1238.50%20312.80L1394.12%20312.80L1414.55%20268.21L1315.04%20268.21ZM1452.18%203.59L1452.18%2048.62L1553.08%2048.62L1425.75%20312.82L1484.83%20312.82L1633.86%203.59ZM103.02%20206.00L144.30%20111.63L185.45%20205.75ZM146.86%2011.44C145.84%209.28%20142.76%209.28%20141.74%2011.44L118.23%2061.42L0.00%20312.82L53.28%20312.82L82.13%20250.87L206.29%20250.49L235.32%20312.82L288.60%20312.82Z%22/%3E%3C/svg%3E") center/100% 100% no-repeat;mask:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%201633.86%20316.385%22%3E%3Cpath%20fill%3D%22%23fff%22%20fill-rule%3D%22evenodd%22%20d%3D%22M300.45%20312.82L351.82%20312.82L351.82%203.59L300.45%203.59ZM642.52%20251.25C642.52%20256.45%20640.46%20261.11%20636.41%20265.12C632.41%20269.07%20627.68%20270.91%20621.53%20270.91C615.38%20270.91%20610.65%20269.07%20606.52%20265.00C602.16%20261.12%20600.04%20256.62%20600.04%20251.25L600.04%203.59L548.67%203.59L548.67%20251.25C548.67%20256.45%20546.61%20261.11%20542.56%20265.12C538.56%20269.07%20533.83%20270.91%20527.68%20270.91C521.53%20270.91%20516.80%20269.07%20512.68%20265.00C508.31%20261.12%20506.19%20256.62%20506.19%20251.25L506.19%203.59L454.82%203.59L454.82%20249.92C454.82%20262.51%20458.02%20273.88%20464.35%20283.72C470.53%20293.35%20479.34%20301.35%20490.55%20307.52C501.38%20313.49%20513.37%20316.39%20527.68%20316.39C541.81%20316.39%20554.15%20313.39%20564.36%20307.49C567.67%20305.58%20570.90%20303.36%20574.18%20300.75C577.57%20303.39%20580.93%20305.62%20584.40%20307.52C595.23%20313.49%20607.21%20316.39%20621.53%20316.39C635.66%20316.39%20648.00%20313.39%20658.21%20307.49C669.16%20301.16%20677.79%20293.17%20683.89%20283.67C690.37%20273.11%20693.38%20262.38%20693.38%20249.92L693.38%203.59L642.52%203.59ZM776.35%2070.95C776.35%2064.59%20778.74%2059.03%20783.45%2054.43C787.63%2050.33%20794.17%2048.17%20802.36%2048.17L838.08%2048.17L838.08%203.59L794.33%203.59C780.41%203.59%20768.77%206.19%20758.74%2011.54C748.30%2017.12%20739.82%2024.66%20733.48%2034.06C727.51%2043.72%20724.48%2054.63%20724.48%2066.49L724.48%20312.62L838.58%20312.82L838.58%20268.23L776.35%20268.23L776.35%20135.98L838.58%20135.98L838.58%2091.41L776.35%2091.41ZM919.55%2070.95C919.55%2064.59%20921.93%2059.03%20926.64%2054.43C930.83%2050.33%20937.37%2048.17%20945.55%2048.17L981.27%2048.17L981.27%203.59L937.52%203.59C923.61%203.59%20911.96%206.19%20901.94%2011.54C891.49%2017.12%20883.01%2024.66%20876.67%2034.06C870.70%2043.72%20867.67%2054.63%20867.67%2066.49L867.67%20312.62L981.78%20312.82L981.78%20268.23L919.55%20268.23L919.55%20135.98L981.78%20135.98L981.78%2091.41L919.55%2091.41ZM1152.44%203.59L1098.36%203.59L1061.74%2077.54L1061.74%203.59L1010.37%203.59L1010.37%20312.82L1061.74%20312.82L1061.74%20160.78L1136.15%20311.09L1137.51%20312.82L1193.61%20312.82L1096.76%20116.84ZM1387.61%20120.09C1392.13%20111.55%201395.48%20103.49%201397.86%2095.47C1400.57%2086.31%201402.00%2076.75%201402.00%2067.81C1402.00%2058.66%201399.94%2049.16%201396.12%2040.92C1392.46%2034.01%201387.73%2026.06%201380.47%2019.61C1373.87%2013.25%201365.85%208.23%201357.36%205.12C1348.63%201.72%201339.30%200.00%201329.64%200.00C1319.23%200.00%201310.02%201.52%201301.47%204.65C1291.92%208.15%201284.37%2012.43%201278.40%2017.74C1272.15%2023.30%201266.87%2030.26%201263.09%2037.95C1259.13%2046.50%201257.28%2054.43%201257.28%2062.90L1257.28%2066.00L1306.64%2066.00L1306.64%2062.90C1306.64%2058.82%201307.61%2055.46%201309.47%2052.79C1311.92%2049.75%201314.66%2047.44%201318.10%2045.53C1321.73%2043.51%201324.75%2042.80%201329.64%2042.80C1334.30%2042.80%201338.30%2043.84%201341.53%2045.89C1344.63%2047.85%201347.34%2050.68%201349.60%2054.28C1351.82%2057.83%201352.64%2061.26%201352.64%2066.92C1352.64%2072.76%201351.69%2078.25%201349.80%2083.31C1347.97%2088.59%201345.62%2094.16%201342.42%20100.81L1239.97%20309.81L1238.50%20312.80L1394.12%20312.80L1414.55%20268.21L1315.04%20268.21ZM1452.18%203.59L1452.18%2048.62L1553.08%2048.62L1425.75%20312.82L1484.83%20312.82L1633.86%203.59ZM103.02%20206.00L144.30%20111.63L185.45%20205.75ZM146.86%2011.44C145.84%209.28%20142.76%209.28%20141.74%2011.44L118.23%2061.42L0.00%20312.82L53.28%20312.82L82.13%20250.87L206.29%20250.49L235.32%20312.82L288.60%20312.82Z%22/%3E%3C/svg%3E") center/100% 100% no-repeat}
+.logo svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+@media (max-width:640px){.logo{width:min(83.6vw,504px)}}
+.dl{position:fixed;z-index:5;right:calc(max(16px,env(safe-area-inset-right,0px)));bottom:calc(16px + env(safe-area-inset-bottom,0px));
+  font:500 11px/1 ui-monospace,Menlo,monospace;letter-spacing:.06em;color:var(--green);background:rgba(0,0,0,.55);
+  border:1px solid var(--green);border-radius:999px;padding:8px 12px;cursor:pointer;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+.dl:hover,.dl:focus-visible{color:var(--green);box-shadow:0 0 0 1px var(--green);outline:none}
+.dl[disabled]{opacity:.6;cursor:progress}
+</style>
+<div class="stage" id="stage">
+  <div class="logo" id="logo" role="img" aria-label="AI WEEK 27"><div class="glass"></div><svg viewBox="0 0 1633.86 316.385" aria-hidden="true"><defs><linearGradient id="lgGlass" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff" stop-opacity=".94"/><stop offset=".5" stop-color="#ffffff" stop-opacity=".92"/><stop offset="1" stop-color="#ffffff" stop-opacity=".9"/></linearGradient><linearGradient id="lgEdge" x1="0" y1="0" x2=".35" y2="1"><stop offset="0" stop-color="#ffffff" stop-opacity="1"/><stop offset=".6" stop-color="#ffffff" stop-opacity=".55"/><stop offset="1" stop-color="#ffffff" stop-opacity=".85"/></linearGradient><filter id="fxGlass" x="-4%" y="-15%" width="108%" height="145%" color-interpolation-filters="sRGB"><feGaussianBlur in="SourceAlpha" stdDeviation="1.6" result="b"/><feSpecularLighting in="b" surfaceScale="1.2" specularConstant=".85" specularExponent="24" lighting-color="#ffffff" result="sp"><feDistantLight azimuth="235" elevation="52"/></feSpecularLighting><feComposite in="sp" in2="SourceAlpha" operator="in" result="spIn"/><feComposite in="SourceGraphic" in2="spIn" operator="arithmetic" k1="0" k2="1" k3=".12" k4="0" result="lit"/><feGaussianBlur in="SourceAlpha" stdDeviation="5" result="sb"/><feOffset in="sb" dy="3" result="so"/><feFlood flood-color="#000000" flood-opacity=".22"/><feComposite in2="so" operator="in" result="sh0"/><feComposite in="sh0" in2="SourceAlpha" operator="out" result="sh"/><feMerge><feMergeNode in="sh"/><feMergeNode in="lit"/></feMerge></filter></defs><path fill="url(#lgGlass)" fill-rule="evenodd" d="M300.45 312.82L351.82 312.82L351.82 3.59L300.45 3.59ZM642.52 251.25C642.52 256.45 640.46 261.11 636.41 265.12C632.41 269.07 627.68 270.91 621.53 270.91C615.38 270.91 610.65 269.07 606.52 265.00C602.16 261.12 600.04 256.62 600.04 251.25L600.04 3.59L548.67 3.59L548.67 251.25C548.67 256.45 546.61 261.11 542.56 265.12C538.56 269.07 533.83 270.91 527.68 270.91C521.53 270.91 516.80 269.07 512.68 265.00C508.31 261.12 506.19 256.62 506.19 251.25L506.19 3.59L454.82 3.59L454.82 249.92C454.82 262.51 458.02 273.88 464.35 283.72C470.53 293.35 479.34 301.35 490.55 307.52C501.38 313.49 513.37 316.39 527.68 316.39C541.81 316.39 554.15 313.39 564.36 307.49C567.67 305.58 570.90 303.36 574.18 300.75C577.57 303.39 580.93 305.62 584.40 307.52C595.23 313.49 607.21 316.39 621.53 316.39C635.66 316.39 648.00 313.39 658.21 307.49C669.16 301.16 677.79 293.17 683.89 283.67C690.37 273.11 693.38 262.38 693.38 249.92L693.38 3.59L642.52 3.59ZM776.35 70.95C776.35 64.59 778.74 59.03 783.45 54.43C787.63 50.33 794.17 48.17 802.36 48.17L838.08 48.17L838.08 3.59L794.33 3.59C780.41 3.59 768.77 6.19 758.74 11.54C748.30 17.12 739.82 24.66 733.48 34.06C727.51 43.72 724.48 54.63 724.48 66.49L724.48 312.62L838.58 312.82L838.58 268.23L776.35 268.23L776.35 135.98L838.58 135.98L838.58 91.41L776.35 91.41ZM919.55 70.95C919.55 64.59 921.93 59.03 926.64 54.43C930.83 50.33 937.37 48.17 945.55 48.17L981.27 48.17L981.27 3.59L937.52 3.59C923.61 3.59 911.96 6.19 901.94 11.54C891.49 17.12 883.01 24.66 876.67 34.06C870.70 43.72 867.67 54.63 867.67 66.49L867.67 312.62L981.78 312.82L981.78 268.23L919.55 268.23L919.55 135.98L981.78 135.98L981.78 91.41L919.55 91.41ZM1152.44 3.59L1098.36 3.59L1061.74 77.54L1061.74 3.59L1010.37 3.59L1010.37 312.82L1061.74 312.82L1061.74 160.78L1136.15 311.09L1137.51 312.82L1193.61 312.82L1096.76 116.84ZM1387.61 120.09C1392.13 111.55 1395.48 103.49 1397.86 95.47C1400.57 86.31 1402.00 76.75 1402.00 67.81C1402.00 58.66 1399.94 49.16 1396.12 40.92C1392.46 34.01 1387.73 26.06 1380.47 19.61C1373.87 13.25 1365.85 8.23 1357.36 5.12C1348.63 1.72 1339.30 0.00 1329.64 0.00C1319.23 0.00 1310.02 1.52 1301.47 4.65C1291.92 8.15 1284.37 12.43 1278.40 17.74C1272.15 23.30 1266.87 30.26 1263.09 37.95C1259.13 46.50 1257.28 54.43 1257.28 62.90L1257.28 66.00L1306.64 66.00L1306.64 62.90C1306.64 58.82 1307.61 55.46 1309.47 52.79C1311.92 49.75 1314.66 47.44 1318.10 45.53C1321.73 43.51 1324.75 42.80 1329.64 42.80C1334.30 42.80 1338.30 43.84 1341.53 45.89C1344.63 47.85 1347.34 50.68 1349.60 54.28C1351.82 57.83 1352.64 61.26 1352.64 66.92C1352.64 72.76 1351.69 78.25 1349.80 83.31C1347.97 88.59 1345.62 94.16 1342.42 100.81L1239.97 309.81L1238.50 312.80L1394.12 312.80L1414.55 268.21L1315.04 268.21ZM1452.18 3.59L1452.18 48.62L1553.08 48.62L1425.75 312.82L1484.83 312.82L1633.86 3.59ZM103.02 206.00L144.30 111.63L185.45 205.75ZM146.86 11.44C145.84 9.28 142.76 9.28 141.74 11.44L118.23 61.42L0.00 312.82L53.28 312.82L82.13 250.87L206.29 250.49L235.32 312.82L288.60 312.82Z"/><path fill="none" stroke="url(#lgEdge)" stroke-width="3" stroke-linejoin="round" d="M300.45 312.82L351.82 312.82L351.82 3.59L300.45 3.59ZM642.52 251.25C642.52 256.45 640.46 261.11 636.41 265.12C632.41 269.07 627.68 270.91 621.53 270.91C615.38 270.91 610.65 269.07 606.52 265.00C602.16 261.12 600.04 256.62 600.04 251.25L600.04 3.59L548.67 3.59L548.67 251.25C548.67 256.45 546.61 261.11 542.56 265.12C538.56 269.07 533.83 270.91 527.68 270.91C521.53 270.91 516.80 269.07 512.68 265.00C508.31 261.12 506.19 256.62 506.19 251.25L506.19 3.59L454.82 3.59L454.82 249.92C454.82 262.51 458.02 273.88 464.35 283.72C470.53 293.35 479.34 301.35 490.55 307.52C501.38 313.49 513.37 316.39 527.68 316.39C541.81 316.39 554.15 313.39 564.36 307.49C567.67 305.58 570.90 303.36 574.18 300.75C577.57 303.39 580.93 305.62 584.40 307.52C595.23 313.49 607.21 316.39 621.53 316.39C635.66 316.39 648.00 313.39 658.21 307.49C669.16 301.16 677.79 293.17 683.89 283.67C690.37 273.11 693.38 262.38 693.38 249.92L693.38 3.59L642.52 3.59ZM776.35 70.95C776.35 64.59 778.74 59.03 783.45 54.43C787.63 50.33 794.17 48.17 802.36 48.17L838.08 48.17L838.08 3.59L794.33 3.59C780.41 3.59 768.77 6.19 758.74 11.54C748.30 17.12 739.82 24.66 733.48 34.06C727.51 43.72 724.48 54.63 724.48 66.49L724.48 312.62L838.58 312.82L838.58 268.23L776.35 268.23L776.35 135.98L838.58 135.98L838.58 91.41L776.35 91.41ZM919.55 70.95C919.55 64.59 921.93 59.03 926.64 54.43C930.83 50.33 937.37 48.17 945.55 48.17L981.27 48.17L981.27 3.59L937.52 3.59C923.61 3.59 911.96 6.19 901.94 11.54C891.49 17.12 883.01 24.66 876.67 34.06C870.70 43.72 867.67 54.63 867.67 66.49L867.67 312.62L981.78 312.82L981.78 268.23L919.55 268.23L919.55 135.98L981.78 135.98L981.78 91.41L919.55 91.41ZM1152.44 3.59L1098.36 3.59L1061.74 77.54L1061.74 3.59L1010.37 3.59L1010.37 312.82L1061.74 312.82L1061.74 160.78L1136.15 311.09L1137.51 312.82L1193.61 312.82L1096.76 116.84ZM1387.61 120.09C1392.13 111.55 1395.48 103.49 1397.86 95.47C1400.57 86.31 1402.00 76.75 1402.00 67.81C1402.00 58.66 1399.94 49.16 1396.12 40.92C1392.46 34.01 1387.73 26.06 1380.47 19.61C1373.87 13.25 1365.85 8.23 1357.36 5.12C1348.63 1.72 1339.30 0.00 1329.64 0.00C1319.23 0.00 1310.02 1.52 1301.47 4.65C1291.92 8.15 1284.37 12.43 1278.40 17.74C1272.15 23.30 1266.87 30.26 1263.09 37.95C1259.13 46.50 1257.28 54.43 1257.28 62.90L1257.28 66.00L1306.64 66.00L1306.64 62.90C1306.64 58.82 1307.61 55.46 1309.47 52.79C1311.92 49.75 1314.66 47.44 1318.10 45.53C1321.73 43.51 1324.75 42.80 1329.64 42.80C1334.30 42.80 1338.30 43.84 1341.53 45.89C1344.63 47.85 1347.34 50.68 1349.60 54.28C1351.82 57.83 1352.64 61.26 1352.64 66.92C1352.64 72.76 1351.69 78.25 1349.80 83.31C1347.97 88.59 1345.62 94.16 1342.42 100.81L1239.97 309.81L1238.50 312.80L1394.12 312.80L1414.55 268.21L1315.04 268.21ZM1452.18 3.59L1452.18 48.62L1553.08 48.62L1425.75 312.82L1484.83 312.82L1633.86 3.59ZM103.02 206.00L144.30 111.63L185.45 205.75ZM146.86 11.44C145.84 9.28 142.76 9.28 141.74 11.44L118.23 61.42L0.00 312.82L53.28 312.82L82.13 250.87L206.29 250.49L235.32 312.82L288.60 312.82Z"/></svg></div>
+</div>
+<button type="button" class="dl" id="dl" hidden>개발용 파일 받기 (.zip)</button>
+<script id="ai-week27-field">
+/*!
+ * AI WEEK 27 — pattern field background
+ * Canvas 2D, no dependencies. Made with ASCII TOOLS NHN (NHN BX).
+ *
+ *   const field = AIWeek27Field.create(document.querySelector('.hero'), { logo: document.querySelector('.hero .logo') });
+ *   field.destroy();   // when the section unmounts
+ *
+ * Options (all optional) — see README.md for details:
+ *   logo           Element the pattern fades out behind (keeps it readable)
+ *   avoid          More elements the pattern fades behind: a CSS selector, an element, or a list of them (menus, headlines…)
+ *   colors         ['#00B6FE', '#00E45F']   gradient stops, cycled along the diagonal
+ *   background     '#000000'
+ *   gridColor      'rgba(255,255,255,.22)'  dot grid ('' to hide)
+ *   cover          0       share of the screen covered by pattern patches (0–1)
+ *   flowSpeed      0.75     speed of the drifting patches
+ *   cellDivisor    144      cell size = longest side / cellDivisor, clamped to [minCell, maxCell]
+ *   minCell 6, maxCell 13   px
+ *   trail          true     pointer leaves a fluid pattern trail
+ *   ripple         true     click / tap spreads a ring
+ *   rippleDuration 5300     ms
+ *   rippleSize     0.1      max ring radius as a share of the screen diagonal
+ *   rippleWidth    0.8      ring thickness in cells
+ *   maxDpr         2
+ *   (tracking)     the pointer and every click shape get a thin machine-vision frame with live read-outs
+ *   grain          0        film grain over everything (opacity 0–1, e.g. 0.08; 0 = off)
+ *   logoAssemble   false    where the pointer touches the logo, it breaks into pattern cells that spring back
+ *   logoIntro      false    on load, the logo flies in from scattered pattern cells first
+ *   logoColor      '#ffffff' colour of those logo cells
+ */
+(function (root, factory) {
+  if (typeof module === 'object' && module.exports) module.exports = factory();
+  else root.AIWeek27Field = factory();
+})(typeof self !== 'undefined' ? self : this, function () {
+'use strict';
+
+/* the 6 SVG patterns registered in ASCII TOOLS (A / 1 / 0 × square / circle, 70×70 viewBox) + the tool's 사선 tile */
+const STAMPS = [{"name": "A_square", "d": ["M34.92,14.8 L34.28,17.82 L28.56,39.77 L41.12,39.77 L35.56,17.82Z", "M0,0v70h70V0H0z M46.06,57.75l-3.5-13.05H27.44l-3.5,13.05h-6.36L31.1,9.07h7.32l14,48.52H45.9L46.06,57.75z"]}, {"name": "A_circle", "d": ["M35,14.8 L34.36,17.82 L28.64,39.77 L41.2,39.77 L35.64,17.82Z", "M0,35L0,35c0,19.41,15.59,35,35,35l0,0c19.41,0,35-15.59,35-35l0,0C70,15.59,54.41,0,35,0l0,0C15.59,0,0,15.59,0,35z M46.14,57.75l-3.5-13.05H27.52l-3.5,13.05h-6.36L31.18,9.07h7.32l14,48.52h-6.52L46.14,57.75z"]}, {"name": "1_square", "d": ["M0,0v70h70V0H0z M48.05,57.75h-0.32c0,0.16-23.55,0.16-23.55,0.16v-4.93h9.23V17.66c-0.64,0.48-1.27,0.95-2.07,1.59 c-0.8,0.48-1.75,1.11-2.7,1.59c-0.95,0.48-1.91,0.95-2.86,1.43c-0.95,0.48-1.75,0.8-2.55,1.11h-0.8V18.3 c2.07-0.95,4.14-1.91,6.2-3.18c2.07-1.11,3.66-2.39,4.77-3.5h5.89v41.2h8.75V57.75z"]}, {"name": "1_circle", "d": ["M0,35L0,35c0,19.41,15.59,35,35,35l0,0c19.41,0,35-15.59,35-35l0,0C70,15.59,54.41,0,35,0l0,0C15.59,0,0,15.59,0,35z M47.73,57.91H24.18v-4.93h9.23V17.66l0,0c-0.64,0.48-1.27,0.95-2.07,1.59c-0.8,0.48-1.75,1.11-2.7,1.59 c-0.95,0.48-1.91,0.95-2.86,1.43c-0.95,0.48-1.75,0.8-2.55,1.11h-0.8V18.3c2.07-0.95,4.14-1.91,6.2-3.18 c2.07-1.11,3.66-2.39,4.77-3.5h5.89v41.2h8.75v4.93L47.73,57.91z"]}, {"name": "0_square", "d": ["M43.11,30.86c0-1.43-0.16-2.7-0.32-3.82L28.16,49.48c0.64,1.75,1.43,3.02,2.55,3.82c1.11,0.8,2.39,1.11,4.14,1.11 c2.7,0,4.93-1.59,6.52-4.61s2.23-7.95,2.07-14.64c0-1.59-0.16-3.02-0.32-4.45V30.86z", "M34.84,15.43c-2.7,0-4.93,1.59-6.36,4.93c-1.43,3.18-2.23,8.27-1.91,14.95c0,1.59,0,3.02,0,4.3s0,2.55,0.32,3.66 l14.48-22.43C40.09,17.18,37.86,15.43,34.84,15.43z", "M0,0v70h70V0H0z M48.2,45.98c-0.64,3.02-1.59,5.41-2.7,7.32c-1.27,1.91-2.7,3.34-4.45,4.14S37.23,58.7,35,58.7 s-4.3-0.48-6.05-1.27c-1.75-0.8-3.18-2.23-4.45-4.14c-1.11-1.91-2.07-4.45-2.7-7.32c-0.64-3.02-0.95-6.68-0.95-10.82 c0-8.43,1.27-14.48,3.66-18.45c2.39-3.98,5.89-5.89,10.5-5.89s8.11,1.91,10.5,5.89s3.66,10.02,3.66,18.45S48.84,42.95,48.2,45.98z"]}, {"name": "0_circle", "d": ["M34.84,15.59c-2.7,0-4.77,1.75-6.2,4.77c-1.43,3.18-2.07,8.11-1.91,14.95v4.3c0,1.27,0,2.55,0.32,3.66L41.36,21 c-1.27-3.66-3.34-5.41-6.36-5.41L34.84,15.59z", "M0,35L0,35c0,19.41,15.59,35,35,35l0,0c19.41,0,35-15.59,35-35l0,0C70,15.59,54.41,0,35,0l0,0C15.59,0,0,15.59,0,35z M48.2,45.98c-0.64,3.02-1.59,5.41-2.7,7.48c-1.27,1.91-2.7,3.34-4.45,4.14c-1.75,0.95-3.82,1.43-6.05,1.43s-4.45-0.48-6.05-1.43 c-1.75-0.95-3.18-2.23-4.45-4.14c-1.27-1.91-2.07-4.45-2.7-7.48c-0.64-3.02-0.95-6.68-0.95-10.82c0-8.27,1.27-14.48,3.66-18.3 c2.39-3.98,5.89-5.73,10.5-5.73s7.95,1.91,10.5,5.73c2.39,3.82,3.66,10.02,3.66,18.3S48.84,42.95,48.2,45.98z", "M43.11,31.02L43.11,31.02c0-1.59,0-2.86-0.32-3.98L28.32,49.48c0.64,1.59,1.59,3.02,2.55,3.82 c1.11,0.8,2.39,1.27,4.14,1.27c2.7,0,4.93-1.43,6.52-4.45s2.23-7.8,1.91-14.48c0-1.59,0-3.02-0.32-4.45l0,0V31.02z"]}];
+
+const BAYER4 = [0,8,2,10,12,4,14,6,3,11,1,9,15,7,13,5].map(v => (v + .5) / 16);
+const fade = t => t * t * t * (t * (t * 6 - 15) + 10);
+const hexRGB = h => { h = h.replace('#', ''); if (h.length === 3) h = h.replace(/./g, c => c + c); const n = parseInt(h, 16); return [n >> 16 & 255, n >> 8 & 255, n & 255]; };
+
+class Fluid {
+  resize(w, h) {
+    this.w = w; this.h = h; const n = w * h;
+    for (const k of ['u','v','d','u0','v0','d0','p','dv']) this[k] = new Float32Array(n);
+  }
+  splat(x, y, dx, dy, r, amt) {
+    const { w, h, u, v, d } = this, r2 = r * r, R = Math.ceil(r * 2.2);
+    for (let j = Math.max(1, (y | 0) - R); j < Math.min(h - 1, (y | 0) + R); j++)
+      for (let i = Math.max(1, (x | 0) - R); i < Math.min(w - 1, (x | 0) + R); i++) {
+        const q = (i - x) ** 2 + (j - y) ** 2, f = Math.exp(-q / r2); if (f < .01) continue;
+        const k = j * w + i; u[k] += dx * f; v[k] += dy * f; d[k] = Math.min(1.25, d[k] + amt * f);
+      }
+  }
+  burst(x, y, r, power) {
+    const { w, h, u, v, d } = this, R = Math.ceil(r * 2);
+    for (let j = Math.max(1, (y | 0) - R); j < Math.min(h - 1, (y | 0) + R); j++)
+      for (let i = Math.max(1, (x | 0) - R); i < Math.min(w - 1, (x | 0) + R); i++) {
+        const dx = i - x, dy = j - y, q = Math.hypot(dx, dy) + .001, f = Math.exp(-(q * q) / (r * r));
+        const k = j * w + i; u[k] += dx / q * power * f; v[k] += dy / q * power * f; d[k] = Math.min(1.25, d[k] + .9 * f);
+      }
+  }
+  samp(a, x, y) {
+    const w = this.w, h = this.h;
+    x = x < .5 ? .5 : x > w - 1.5 ? w - 1.5 : x; y = y < .5 ? .5 : y > h - 1.5 ? h - 1.5 : y;
+    const i = x | 0, j = y | 0, fx = x - i, fy = y - j, k = j * w + i;
+    return (a[k] * (1 - fx) + a[k + 1] * fx) * (1 - fy) + (a[k + w] * (1 - fx) + a[k + w + 1] * fx) * fy;
+  }
+  step(vDecay, dDecay) {
+    const { w, h } = this;
+    this.u0.set(this.u); this.v0.set(this.v);
+    for (let j = 1; j < h - 1; j++) for (let i = 1; i < w - 1; i++) {
+      const k = j * w + i, x = i - this.u0[k], y = j - this.v0[k];
+      this.u[k] = this.samp(this.u0, x, y) * vDecay; this.v[k] = this.samp(this.v0, x, y) * vDecay;
+    }
+    this.project();
+    this.d0.set(this.d);
+    for (let j = 1; j < h - 1; j++) for (let i = 1; i < w - 1; i++) {
+      const k = j * w + i; this.d[k] = this.samp(this.d0, i - this.u[k], j - this.v[k]) * dDecay;
+    }
+  }
+  project() {
+    const { w, h, u, v, p, dv } = this;
+    for (let j = 1; j < h - 1; j++) for (let i = 1; i < w - 1; i++) { const k = j * w + i; dv[k] = -.5 * (u[k + 1] - u[k - 1] + v[k + w] - v[k - w]); p[k] = 0; }
+    for (let it = 0; it < 14; it++)
+      for (let j = 1; j < h - 1; j++) for (let i = 1; i < w - 1; i++) { const k = j * w + i; p[k] = (dv[k] + p[k - 1] + p[k + 1] + p[k - w] + p[k + w]) / 4; }
+    for (let j = 1; j < h - 1; j++) for (let i = 1; i < w - 1; i++) { const k = j * w + i; u[k] -= .5 * (p[k + 1] - p[k - 1]); v[k] -= .5 * (p[k + w] - p[k - w]); }
+  }
+}
+
+const DEFAULTS = {
+  logo: null, avoid: null, colors: ['#00B6FE', '#00E45F'], background: '#000000', gridColor: 'rgba(255,255,255,.22)',
+  cover: 0, flowSpeed: .75, cellDivisor: 144, minCell: 6, maxCell: 13,
+  trail: true, ripple: true, rippleDuration: 5300, rippleSize: .1, rippleWidth: .8, maxDpr: 2, grain: 0, logoAssemble: false, logoIntro: false, logoColor: '#ffffff',
+};
+
+function create(container, options) {
+  const o = Object.assign({}, DEFAULTS, options || {});
+  const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const DPR = Math.min(o.maxDpr, window.devicePixelRatio || 1);
+  if (getComputedStyle(container).position === 'static') container.style.position = 'relative';
+  const cv = document.createElement('canvas');
+  cv.setAttribute('aria-hidden', 'true');
+  cv.style.cssText = 'position:absolute;inset:0;width:100%;height:100%;display:block;z-index:0';
+  container.insertBefore(cv, container.firstChild);
+  if (o.trail || o.ripple) container.style.touchAction = 'none';
+
+  /* film grain: a small noise tile on its own layer above everything (logo included), jittered ~12 times a second */
+  let grainEl = null;
+  if (o.grain > 0) {
+    const n = document.createElement('canvas'); n.width = n.height = 180;
+    const nx = n.getContext('2d'), id = nx.createImageData(180, 180);
+    for (let i = 0; i < id.data.length; i += 4) { const v = Math.random() * 255 | 0; id.data[i] = id.data[i + 1] = id.data[i + 2] = v; id.data[i + 3] = 255; }
+    nx.putImageData(id, 0, 0);
+    grainEl = document.createElement('div');
+    grainEl.setAttribute('aria-hidden', 'true');
+    grainEl.style.cssText = `position:absolute;inset:-180px;z-index:3;pointer-events:none;opacity:${o.grain};mix-blend-mode:screen;background:url(${n.toDataURL()}) repeat;background-size:180px 180px`;
+    container.appendChild(grainEl);
+    if (getComputedStyle(container).overflow === 'visible') container.style.overflow = 'hidden';
+  }
+  let grainT = 0;
+  const jitterGrain = now => { if (grainEl && !RM && now - grainT > 83) { grainT = now; grainEl.style.transform = `translate(${(Math.random() * 180) | 0}px,${(Math.random() * 180) | 0}px)`; } };
+
+  /* per-instance randomness: patch layout and which stamp sits in which cell differ on every load */
+  const SEED = (Math.random() * 1e6) | 0;
+  const hash = (i, j, s) => { let h = Math.imul(i + 1, 374761393) ^ Math.imul(j + 7, 668265263) ^ Math.imul(SEED + s, 2246822519); h = Math.imul(h ^ (h >>> 13), 1274126177); return (h ^ (h >>> 16)) >>> 0; };
+  const P = new Uint8Array(512); { const p = [...Array(256).keys()]; for (let i = 255; i > 0; i--) { const j = (Math.random() * (i + 1)) | 0; [p[i], p[j]] = [p[j], p[i]]; } for (let i = 0; i < 512; i++) P[i] = p[i & 255]; }
+  const vnoise = (x, y, z) => {
+    const X = Math.floor(x), Y = Math.floor(y), Z = Math.floor(z), fx = fade(x - X), fy = fade(y - Y), fz = fade(z - Z);
+    const h = (a, b, c) => P[(P[(P[(a & 255)] + (b & 255)) & 511] + (c & 255)) & 511] / 255, l = (a, b, t) => a + (b - a) * t;
+    return l(l(l(h(X,Y,Z), h(X+1,Y,Z), fx), l(h(X,Y+1,Z), h(X+1,Y+1,Z), fx), fy), l(l(h(X,Y,Z+1), h(X+1,Y,Z+1), fx), l(h(X,Y+1,Z+1), h(X+1,Y+1,Z+1), fx), fy), fz);
+  };
+  const fbm = (x, y, z) => vnoise(x, y, z) * .55 + vnoise(x * 2.1, y * 2.1, z * 1.3) * .3 + vnoise(x * 4.3, y * 4.3, z * 1.7) * .15;
+
+  /* colours: stops cycled (a → b → … → a) */
+  const N = 48, STOPS = o.colors.map(hexRGB), L = STOPS.length;
+  // 4 brightness levels per colour (index = level * N + c): patch edges sink into the dark, cores stay bright
+  const SHADE = [.66, .8, .92, 1.16];   // cores pushed a touch past the brand colour so dense areas pop
+  const COLORS = Array.from({length: N * 4}, (_, n) => { const k = n % N, sh = SHADE[(n / N) | 0], g = k / N * L, i = Math.floor(g), t = g - i, a = STOPS[i % L], b = STOPS[(i + 1) % L]; const ch = v => Math.min(255, v * sh) | 0; return `rgb(${ch(a[0]+(b[0]-a[0])*t)},${ch(a[1]+(b[1]-a[1])*t)},${ch(a[2]+(b[2]-a[2])*t)})`; });
+  const PATHS = STAMPS.map(st => st.d.map(d => new Path2D(d))), HATCH = STAMPS.length, KINDS = STAMPS.length + 1;
+  const SPX = Math.round(48 * DPR), cache = new Map();
+  const stamp = (idx, c, lvl = 3) => {
+    const key = (idx * 4 + lvl) * N + c; let s = cache.get(key); if (s) return s;
+    s = document.createElement('canvas'); s.width = s.height = SPX;
+    const x = s.getContext('2d'); x.scale(SPX / 70, SPX / 70); x.fillStyle = COLORS[lvl * N + c];
+    if (idx === HATCH) { for (let gy = 0; gy < 8; gy++) for (let gx = 0; gx < 8; gx++) if ((gx + gy) % 4 < 2) x.fillRect(gx * 8.75, gy * 8.75, 8.75, 8.75); }
+    else for (const p of PATHS[idx]) x.fill(p, 'evenodd');
+    cache.set(key, s); return s;
+  };
+
+  const F = new Fluid();
+  let ctx, W, H, cell, cols, rows, NF = null, SM = null, LAB = null, SMALL = null, TRK_SIZES = null, TRK_MIN = 0, TRACKS = [], trackId = 0, lastNow = 0, thr = -1, LRS = [], raf = 0, idle = false, dead = false;
+  const HB = 256;
+
+  /* logo assemble: the logo is sampled into small pattern cells. On load they fly in and form the logo;
+     where the pointer touches the logo, that part breaks back into cells that spring home. */
+  const LA = { on: !!(o.logo && o.logoAssemble), parts: [], step: 6, introAt: 0, introDone: RM || !o.logoIntro, fadeAt: 0, hole: { x: 0, y: 0, r: 0 }, rect: null, img: null, mask: '' };
+  const WC = new Map();
+  const whiteStamp = idx => {
+    let s = WC.get(idx); if (s) return s;
+    s = document.createElement('canvas'); s.width = s.height = SPX;
+    const x = s.getContext('2d'); x.scale(SPX / 70, SPX / 70); x.fillStyle = o.logoColor;
+    if (idx === HATCH) { for (let gy = 0; gy < 8; gy++) for (let gx = 0; gx < 8; gx++) if ((gx + gy) % 4 < 2) x.fillRect(gx * 8.75, gy * 8.75, 8.75, 8.75); }
+    else for (const p of PATHS[idx]) x.fill(p, 'evenodd');
+    WC.set(idx, s); return s;
+  };
+  if (LA.on) {
+    o.logo.style.transition = 'none';
+    if (!LA.introDone) o.logo.style.opacity = '0';
+    void o.logo.getBoundingClientRect();   // commit the hidden state before the fade-in transition is set
+    o.logo.style.transition = 'opacity .7s ease';
+    let src;
+    if (o.logo.tagName.toLowerCase() === 'img') src = o.logo.currentSrc || o.logo.src;
+    else {   // inline <svg>: give the copy a real pixel size so it rasterises at the right aspect
+      const c = o.logo.cloneNode(true), vb = (c.getAttribute('viewBox') || '0 0 300 150').split(/[ ,]+/).map(Number);
+      c.setAttribute('width', vb[2]); c.setAttribute('height', vb[3]); c.removeAttribute('class'); c.removeAttribute('style');
+      if (!c.getAttribute('xmlns')) c.setAttribute('xmlns', 'http://www.w3.org/2000/svg');
+      src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(new XMLSerializer().serializeToString(c));
+    }
+    const im = new Image(); im.onload = () => { LA.img = im; buildLogo(); }; im.onerror = () => { o.logo.style.opacity = '1'; LA.on = false; }; im.src = src;
+  }
+  const cellTh = (i, j) => (BAYER4[(j & 3) * 4 + (i & 3)] + (hash(i, j, 21) % 1000) / 1000) / 2;
+  function buildLogo() {
+    if (!LA.on || !LA.img || !W) return;
+    const cr = container.getBoundingClientRect(), l = o.logo.getBoundingClientRect();
+    const step = cell / 2, w = Math.max(1, Math.round(l.width)), h = Math.max(1, Math.round(l.height));   // half the background grid (still aligned to it) for a finer letter shape
+    const oc = document.createElement('canvas'); oc.width = w; oc.height = h;
+    const ox = oc.getContext('2d', { willReadFrequently: true }); ox.drawImage(LA.img, 0, 0, w, h);
+    let d;
+    try { d = ox.getImageData(0, 0, w, h).data; }
+    catch (e) { LA.on = false; o.logo.style.opacity = '1'; return; }   // image from another origin (or file://): show the plain logo instead
+    const parts = [];
+    const lx = l.left - cr.left, ly = l.top - cr.top;
+    for (let j = Math.floor(ly / step); (j + .5) * step < ly + h; j++) for (let i = Math.floor(lx / step); (i + .5) * step < lx + w; i++) {
+      const hx = (i + .5) * step, hy = (j + .5) * step, sx = (hx - lx) | 0, sy = (hy - ly) | 0;
+      if (sx < 0 || sy < 0 || sx >= w || sy >= h || d[(sy * w + sx) * 4 + 3] < 128) continue;
+      // the same stamp the background would put in this grid cell
+      // th: a dithered threshold, so the edge of the broken area falls apart cell by cell instead of along a circle
+      parts.push({ i, j, hx, hy, x: hx, y: hy, vx: 0, vy: 0, kind: hash(i, j, 0) % KINDS, delay: 0, th: cellTh(i, j), ang: 0, av: 0, sc: 1, sv: 0, spin: hash(i, j, 33) % 2 ? 1 : -1 });
+    }
+    LA.parts = parts; LA.step = step; LA.rect = { x: l.left - cr.left, y: l.top - cr.top, w, h };
+    // mask grid covering the whole logo, aligned to the cell grid (4 mask pixels per cell keeps its edges crisp)
+    const i0 = Math.floor(lx / step), j0 = Math.floor(ly / step), mc = LA.mc || (LA.mc = document.createElement('canvas'));
+    LA.mg = { i0, j0, nx: Math.ceil((lx + w) / step) - i0, ny: Math.ceil((ly + h) / step) - j0, ox: i0 * step - lx, oy: j0 * step - ly };
+    mc.width = LA.mg.nx * 4; mc.height = LA.mg.ny * 4; LA.mask = null;
+    if (!LA.introDone && !LA.introAt) {   // start scattered around the screen, arriving left → right
+      for (const p of parts) {
+        const a = Math.random() * Math.PI * 2, r = (.35 + Math.random() * .6) * Math.max(W, H);
+        p.x = W / 2 + Math.cos(a) * r; p.y = H / 2 + Math.sin(a) * r * .7;
+        p.delay = (p.hx - LA.rect.x) / w * 500 + Math.random() * 250;
+      }
+      LA.introAt = performance.now();
+    }
+    wake();
+  }
+  function drawLogo(t) {
+    if (!LA.on || !LA.parts.length) return false;
+    const pn = performance.now(), intro = !LA.introDone, it = pn - LA.introAt, hole = LA.hole, rc = LA.rect;
+    const R = Math.max(100, LA.step * 23.5);
+    const over = ptr.on && !intro && ptr.x > rc.x - R && ptr.x < rc.x + rc.w + R && ptr.y > rc.y - R && ptr.y < rc.y + rc.h + R;
+    // physics runs in fixed 60 fps steps, so the logo settles on time even when frames are slow
+    const steps = Math.min(20, Math.max(1, Math.round((pn - (LA.last || pn - 16.7)) / 16.7))); LA.last = pn;
+    let maxD = 0;
+    for (const p of LA.parts) {
+      if (intro && it < p.delay) continue;
+      const k = intro ? .045 : .04, damp = intro ? .82 : .86;   // softer spring: cells drift out and settle back more slowly
+      for (let n = 0; n < steps; n++) {
+        p.vx += (p.hx - p.x) * k; p.vy += (p.hy - p.y) * k;
+        if (over && n === 0) { const dx = p.x - ptr.x, dy = p.y - ptr.y, dd = Math.hypot(dx, dy); if (dd < R && dd > .1) { const f = (1 - dd / R) ** 2 * 2.6; p.vx += dx / dd * f; p.vy += dy / dd * f; } }
+        p.vx *= damp; p.vy *= damp; p.x += p.vx; p.y += p.vy;
+        // tumble and swell while loose; a stiffer, slightly bouncy spring snaps them square again at home
+        const off = Math.hypot(p.x - p.hx, p.y - p.hy);
+        const tA = Math.max(-.9, Math.min(.9, (off * .018 + Math.hypot(p.vx, p.vy) * .06) * p.spin));
+        const tS = 1 + Math.min(.35, off * .012);
+        p.av += (tA - p.ang) * .14; p.av *= .74; p.ang += p.av;
+        p.sv += (tS - p.sc) * .2; p.sv *= .7; p.sc += p.sv;
+      }
+      const dsp = Math.abs(p.x - p.hx) + Math.abs(p.y - p.hy) + Math.abs(p.ang) * 20 + Math.abs(p.sc - 1) * 20; if (dsp > maxD) maxD = dsp;
+    }
+    if (intro && it > 2000 && maxD < 1.5) { LA.introDone = true; LA.fadeAt = pn; o.logo.style.opacity = '1'; }
+    let fadeA = 0;
+    if (LA.fadeAt) { fadeA = 1 - (pn - LA.fadeAt) / 700; if (fadeA <= 0) { fadeA = 0; LA.fadeAt = 0; } }
+    // a round hole in the crisp logo wherever its cells are loose
+    if (over) { hole.x = ptr.x; hole.y = ptr.y; hole.r += (R * 1.1 - hole.r) * .25; }
+    else if (maxD < .8) { hole.r *= .82; if (hole.r < 1) hole.r = 0; }
+    // which cells are broken out: inside the (dithered) reach of the pointer, or still on their way home
+    let any = false;
+    for (const p of LA.parts) {
+      p.out = hole.r > 0 && (Math.hypot(p.hx - hole.x, p.hy - hole.y) < hole.r * (.55 + .7 * p.th) || Math.abs(p.x - p.hx) + Math.abs(p.y - p.hy) > 1.5);
+      if (p.out) any = true;
+    }
+    // cut exactly those cells out of the crisp logo
+    if (any) {
+      const mg = LA.mg, mx = LA.mc.getContext('2d');
+      mx.globalCompositeOperation = 'source-over'; mx.fillStyle = '#000'; mx.fillRect(0, 0, LA.mc.width, LA.mc.height);
+      // every grid cell in reach is cut (not only the ones holding a cell), so no thin logo edges are left behind
+      const st0 = LA.step;
+      for (let b = 0; b < mg.ny; b++) for (let a = 0; a < mg.nx; a++) {
+        const i = mg.i0 + a, j = mg.j0 + b, cx = (i + .5) * st0, cy = (j + .5) * st0;
+        if (Math.hypot(cx - hole.x, cy - hole.y) < hole.r * (.55 + .7 * cellTh(i, j))) mx.clearRect(a * 4, b * 4, 4, 4);
+      }
+      for (const p of LA.parts) if (p.out) mx.clearRect((p.i - mg.i0) * 4, (p.j - mg.j0) * 4, 4, 4);
+      const url = `url(${LA.mc.toDataURL()})`, st = o.logo.style;
+      st.webkitMaskImage = st.maskImage = url;
+      st.webkitMaskSize = st.maskSize = `${mg.nx * LA.step}px ${mg.ny * LA.step}px`;
+      st.webkitMaskPosition = st.maskPosition = `${mg.ox}px ${mg.oy}px`;
+      st.webkitMaskRepeat = st.maskRepeat = 'no-repeat';
+      LA.mask = 'on';
+    } else if (LA.mask) { const st = o.logo.style; st.webkitMaskImage = st.maskImage = ''; LA.mask = null; }
+    // drawn exactly like the background cells: same stamps, full-tone size, gradient colour of wherever the cell is now
+    const sz = LA.step * Math.min(1, (.18 + .9 * .8) * 1.05), hs = sz / 2;
+    for (const p of LA.parts) {
+      if (intro && it < p.delay) continue;
+      const a = intro ? 1 : p.out ? 1 : fadeA;
+      if (a <= 0) continue;
+      const g = ((t * .06 - ((1 - p.x / W) * .7 + p.y / H * .3) * .55) % 1 + 1) % 1, c = Math.floor(g * N) % N;
+      ctx.globalAlpha = a;
+      if (Math.abs(p.ang) > .01 || Math.abs(p.sc - 1) > .01) {
+        const z = sz * p.sc;
+        ctx.save(); ctx.translate(p.x, p.y); ctx.rotate(p.ang); ctx.drawImage(stamp(p.kind, c), -z / 2, -z / 2, z, z); ctx.restore();
+      } else ctx.drawImage(stamp(p.kind, c), p.x - hs, p.y - hs, sz, sz);
+    }
+    ctx.globalAlpha = 1;
+    return intro || LA.fadeAt > 0 || hole.r > 0 || maxD > .5;
+  }
+
+  function resize() {
+    const r = container.getBoundingClientRect(); W = Math.max(1, Math.round(r.width)); H = Math.max(1, Math.round(r.height));
+    cv.width = Math.round(W * DPR); cv.height = Math.round(H * DPR);
+    ctx = cv.getContext('2d'); ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+    cell = Math.max(o.minCell, Math.min(o.maxCell, Math.round(Math.max(W, H) / o.cellDivisor)));
+    cols = Math.ceil(W / cell) + 1; rows = Math.ceil(H / cell) + 1;
+    F.resize(cols, rows);
+    measure();
+  }
+  // elements the pattern fades behind (logo + avoid), re-measured whenever any of them changes size
+  const fadeEls = () => {
+    const a = o.avoid, list = !a ? [] : typeof a === 'string' ? [...document.querySelectorAll(a)] : (a instanceof Element ? [a] : [...a]);
+    return [o.logo, ...list].filter(el => el instanceof Element);
+  };
+  function measure() {
+    if (!W) return;
+    const r = container.getBoundingClientRect(), pad = 14;
+    LRS = fadeEls().map(el => { const l = el.getBoundingClientRect(); return { cx: (l.left + l.right) / 2 - r.left, cy: (l.top + l.bottom) / 2 - r.top, rx: l.width / 2 * 1.12 + pad, ry: l.height / 2 * 1.9 + pad, w: l.width }; }).filter(z => z.w > 0);
+    buildLogo();
+    wake();
+  }
+
+  /* pointer */
+  const ptr = { x: 0, y: 0, lx: 0, ly: 0, on: false }, ripples = [];
+  const local = e => { const r = container.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top]; };
+  const onMove = e => { if (!o.trail) return; const [x, y] = local(e); if (!ptr.on) { ptr.lx = x; ptr.ly = y; } ptr.x = x; ptr.y = y; ptr.on = true; wake(); };
+  const onLeave = () => { ptr.on = false; };
+  const onUp = e => { if (e.pointerType !== 'mouse') ptr.on = false; };
+  // clicks on links, buttons and form fields belong to the UI: no ripple there (add data-field-ignore to opt out anything else)
+  const UI = 'a,button,input,select,textarea,label,summary,[role=button],[role=link],[role=menuitem],[contenteditable],[data-field-ignore]';
+  let rippleN = 0;   // clicks alternate: circle, square, circle…
+  const onDown = e => { if (!o.ripple || (e.target instanceof Element && e.target.closest(UI))) return; const [x, y] = local(e); F.burst(x / cell, y / cell, 2.5 * 12 / cell, 1.2); ripples.push({ x, y, t0: performance.now(), sq: (rippleN++ & 1) === 1, id: rippleN }); if (ripples.length > 6) ripples.shift(); wake(); };
+  container.addEventListener('pointermove', onMove); container.addEventListener('pointerleave', onLeave);
+  container.addEventListener('pointerup', onUp); container.addEventListener('pointerdown', onDown);
+
+  function frame(now) {
+    if (dead) return;
+    jitterGrain(now);
+    const t = RM ? 0 : now / 1000 * o.flowSpeed, pnow = performance.now();
+    if (ptr.on) {
+      const dx = (ptr.x - ptr.lx) / cell, dy = (ptr.y - ptr.ly) / cell, sp = Math.hypot(dx, dy);
+      if (sp > .01) {   // splat along the whole segment so fast moves leave a continuous trail
+        const n = Math.min(40, Math.ceil(sp / 1.2)), amt = Math.min(1, .35 + sp / n * .15 * cell / 12);
+        for (let q = 1; q <= n; q++) { const f = q / n; F.splat((ptr.lx + (ptr.x - ptr.lx) * f) / cell, (ptr.ly + (ptr.y - ptr.ly) * f) / cell, dx / n * .42 * Math.min(n, 3), dy / n * .42 * Math.min(n, 3), 1.45 * 12 / cell, amt); }
+      }
+      ptr.lx = ptr.x; ptr.ly = ptr.y;
+    }
+    F.step(.99, RM ? .93 : .984);
+    for (let k = ripples.length - 1; k >= 0; k--) if (pnow - ripples[k].t0 > o.rippleDuration) ripples.splice(k, 1);
+
+    ctx.fillStyle = o.background; ctx.fillRect(0, 0, W, H);
+    if (o.gridColor) { ctx.fillStyle = o.gridColor; for (let j = 0; j < rows; j++) for (let i = 0; i < cols; i++) ctx.fillRect(i * cell + cell / 2 - .5, j * cell + cell / 2 - .5, 1, 1); }
+    const asp = W / H, maxR = Math.hypot(W, H);
+    // noise field, then a threshold that keeps the covered share constant on every load
+    if (!NF || NF.length !== cols * rows) { NF = new Float32Array(cols * rows); SM = new Float32Array(cols * rows); thr = -1; }
+    // each cell eases toward its new size instead of popping (time-based, so it feels the same at any frame rate)
+    const dtf = Math.min(4, Math.max(.25, (now - (lastNow || now - 16.7)) / 16.7)); lastNow = now;
+    const ease = 1 - Math.pow(1 - .16, dtf);
+    const hist = new Uint32Array(HB);
+    for (let j = 0; j < rows; j++) for (let i = 0; i < cols; i++) {
+      const v = fbm(i / cols * .8 * asp - t * .029, j / rows * .8 + t * .017, t * .05);
+      NF[j * cols + i] = v; hist[Math.min(HB - 1, Math.max(0, (v * HB) | 0))]++;
+    }
+    { let acc = 0, b = HB - 1; const target = cols * rows * o.cover; for (; b > 0; b--) { acc += hist[b]; if (acc >= target) break; }
+      const q = b / HB; thr = thr < 0 ? q : thr + (q - thr) * .03; }
+    // keep the composition to the big masses: patches much smaller than the largest one are faded out
+    {
+      const n = cols * rows; if (!LAB || LAB.length !== n) { LAB = new Int32Array(n); SMALL = new Uint8Array(n); }
+      LAB.fill(0); SMALL.fill(0);
+      const sizes = [0], stack = [];
+      for (let k0 = 0; k0 < n; k0++) {
+        if (LAB[k0] || NF[k0] <= thr) continue;
+        const id = sizes.length; let size = 0; LAB[k0] = id; stack.push(k0);
+        while (stack.length) {
+          const k = stack.pop(); size++; const i = k % cols, j = (k / cols) | 0;
+          if (i > 0 && !LAB[k - 1] && NF[k - 1] > thr) { LAB[k - 1] = id; stack.push(k - 1); }
+          if (i < cols - 1 && !LAB[k + 1] && NF[k + 1] > thr) { LAB[k + 1] = id; stack.push(k + 1); }
+          if (j > 0 && !LAB[k - cols] && NF[k - cols] > thr) { LAB[k - cols] = id; stack.push(k - cols); }
+          if (j < rows - 1 && !LAB[k + cols] && NF[k + cols] > thr) { LAB[k + cols] = id; stack.push(k + cols); }
+        }
+        sizes.push(size);
+      }
+      const biggest = Math.max(0, ...sizes), minSize = biggest * .28;
+      TRK_SIZES = sizes; TRK_MIN = minSize;
+      for (let k = 0; k < n; k++) if (LAB[k] && sizes[LAB[k]] < minSize) SMALL[k] = 1;
+    }
+
+    // lone-dot life cycle, and the flow direction in cells (patches drift right and up) for their tails
+    const loneAt = (a, c) => { const ph = (hash(a, c, 5) % 1000) / 1000, life = t / 4.5 + ph, slot = Math.floor(life); return hash(a, c, 11 + slot * 7) % 1000 > 988 ? life - slot : -1; };
+    const fdx = .06 / (1.7 * asp) * W, fdy = -.035 / 1.7 * H, fl = Math.hypot(fdx, fdy) || 1;
+    const TX = [0, 1, 2, 3].map(s => Math.round(s * fdx / fl)), TY = [0, 1, 2, 3].map(s => Math.round(s * fdy / fl));
+    for (let j = 0; j < rows; j++) for (let i = 0; i < cols; i++) {
+      const u = i / cols, v = j / rows, k = j * cols + i;
+      let tone = SMALL[k] ? 0 : (NF[k] - thr) * 4.4;   // steeper: the bigger patches still reach a dense, glyph-filled middle
+      if (tone < .05) {   // lone dots: fade in, hold, fade out, then reappear elsewhere
+        const f0 = loneAt(i, j);
+        if (f0 >= 0) tone = .45 * Math.sin(Math.PI * f0);
+        else for (let s = 1; s <= 3; s++) {   // while a dot fades out it leaves a short tail in the flow direction
+          const f = loneAt(i - TX[s], j - TY[s]);
+          if (f > .5) { const q = (f - .5) * 2, pos = q * 3.2; if (s <= pos + .3) { tone = .4 * (1 - q) * (1 - (pos - s) / 4); break; } }
+        }
+      }
+      const x = i * cell + cell / 2, y = j * cell + cell / 2;
+      const d = Math.min(1.2, F.d[k]);   // pointer trail feeds the same tone field
+      if (d > .03) tone = Math.max(tone, 0) + d * 1.1;
+      for (const r of ripples) {
+        const age = Math.max(0, (pnow - r.t0) / o.rippleDuration), rr = (1 - (1 - age) ** 2.2) * maxR * o.rippleSize, w = cell * (o.rippleWidth + age * 1.1), dd = (r.sq ? Math.max(Math.abs(x - r.x), Math.abs(y - r.y)) : Math.hypot(x - r.x, y - r.y)) - rr;
+        let ring = Math.exp(-(dd * dd) / (w * w)) * (1 - age) ** 1.4 * 1.2;
+        // starts as a filled disc, then the centre empties out into a ring
+        if (dd < 0) ring = Math.max(ring, Math.max(0, 1 - age / .3) * 1.1);
+        if (ring > .02) tone = Math.max(tone, 0) + ring;
+      }
+      let qt = 0;
+      if (tone > 0) {
+        for (const LR of LRS) {   // soft oval fade behind the logo and any 'avoid' elements
+          const ex = (x - LR.cx) / LR.rx, ey = (y - LR.cy) / LR.ry, e = Math.sqrt(ex * ex + ey * ey);
+          if (e < 1.25) { const f = Math.min(1, Math.max(0, (e - .55) / .7)); tone *= .72 + .28 * f * f * (3 - 2 * f); }   // lighter fade so a glass logo still has pattern behind it to blur
+        }
+        qt = Math.max(0, tone + (BAYER4[(j & 3) * 4 + (i & 3)] - .5) * .45);   // Bayer-dithered size
+      }
+      const q = SM[k] += (qt - SM[k]) * ease;
+      if (q < .08) continue;
+      const s = cell * Math.min(1, (.18 + q * .8) * 1.05), h = s / 2;
+      const g = ((t * .06 - ((1 - u) * .7 + v * .3) * .55) % 1 + 1) % 1, c = Math.floor(g * N) % N;
+      const lvl = q > .78 ? 3 : q > .55 ? 2 : q > .32 ? 1 : 0;   // dimmer toward the patch edge
+      // hierarchy: glyph patterns only in the dense core, plain square dots everywhere else
+      if (s < cell * .6) { ctx.fillStyle = COLORS[lvl * N + c]; ctx.fillRect(x - h, y - h, s, s); }
+      else ctx.drawImage(stamp(hash(i, j, 0) % KINDS, c, lvl), x - h, y - h, s, s);
+    }
+    drawTracking(pnow);
+    const logoBusy = drawLogo(t);
+    if (!RM || ptr.on || ripples.length || logoBusy) raf = requestAnimationFrame(frame); else idle = true;
+  }
+  /* blob tracking overlay: thin boxes follow each big mass (and the pointer) with live read-outs, like machine vision */
+  function drawTracking(pn) {
+    if (!ctx) return;
+    const css = getComputedStyle(container), ink = 'rgba(234,242,255,.85)', dim = 'rgba(234,242,255,.45)', acc = '#00E45F';
+    ctx.save(); ctx.lineWidth = 1; ctx.font = '400 9px "JetBrains Mono", ui-monospace, Menlo, monospace'; ctx.textBaseline = 'top';
+    const bracket = (x, y, w, h, L, col) => { ctx.strokeStyle = col; ctx.beginPath();
+      ctx.moveTo(x, y + L); ctx.lineTo(x, y); ctx.lineTo(x + L, y); ctx.moveTo(x + w - L, y); ctx.lineTo(x + w, y); ctx.lineTo(x + w, y + L);
+      ctx.moveTo(x + w, y + h - L); ctx.lineTo(x + w, y + h); ctx.lineTo(x + w - L, y + h); ctx.moveTo(x + L, y + h); ctx.lineTo(x, y + h); ctx.lineTo(x, y + h - L); ctx.stroke(); };
+    const label = (txt, x, y, col) => { ctx.fillStyle = col; ctx.fillText(txt, x, y + 2); };
+    // click shapes are tracked: a frame hugs each spreading circle / square ring and fades with it
+    const maxR = Math.hypot(W, H);
+    for (const r of ripples) {
+      const age = Math.max(0, (pn - r.t0) / o.rippleDuration); if (age >= 1) continue;
+      const rr = (1 - (1 - age) ** 2.2) * maxR * o.rippleSize, ww = cell * (o.rippleWidth + age * 1.1), R = Math.max(10, rr + ww);
+      ctx.globalAlpha = Math.min(1, age * 12) * (1 - age) ** .8;
+      bracket(r.x - R + .5, r.y - R + .5, R * 2, R * 2, Math.min(12, R / 3), ink);
+      ctx.strokeStyle = acc; ctx.beginPath(); ctx.moveTo(r.x - 4, r.y); ctx.lineTo(r.x + 4, r.y); ctx.moveTo(r.x, r.y - 4); ctx.lineTo(r.x, r.y + 4); ctx.stroke();
+      label(`${r.sq ? 'SQUARE' : 'CIRCLE'} ${String(r.id).padStart(2, '0')}`, r.x - R, r.y - R - 14, acc);
+      label(`r ${(rr / maxR).toFixed(3)}  t ${(age * o.rippleDuration / 1000).toFixed(1)}s`, r.x - R, r.y + R + 3, ink);
+    }
+    ctx.globalAlpha = 1;
+    if (ptr.on) {   // the viewer is tracked too
+      const s = 34; bracket(ptr.x - s / 2 + .5, ptr.y - s / 2 + .5, s, s, 8, acc);
+      label(`TRACK  ${Math.round(ptr.x)}, ${Math.round(ptr.y)}`, ptr.x + s / 2 + 4, ptr.y - 7, acc);
+    }
+    ctx.restore();
+  }
+  function wake() { if (idle && !dead) { idle = false; raf = requestAnimationFrame(frame); } }
+
+  const ro = typeof ResizeObserver !== 'undefined' ? new ResizeObserver(() => resize()) : null;
+  if (ro) ro.observe(container); else addEventListener('resize', resize);
+  // the logo / menus can change size on their own in a responsive layout: follow them too
+  const ro2 = typeof ResizeObserver !== 'undefined' ? new ResizeObserver(() => measure()) : null;
+  if (ro2) fadeEls().forEach(el => ro2.observe(el));
+  resize();
+  raf = requestAnimationFrame(frame);
+
+  return {
+    resize,
+    /** call after adding/removing 'avoid' elements or moving them without a size change */
+    refresh() { if (ro2) { ro2.disconnect(); fadeEls().forEach(el => ro2.observe(el)); } measure(); },
+    destroy() {
+      dead = true; cancelAnimationFrame(raf);
+      if (ro) ro.disconnect(); else removeEventListener('resize', resize);
+      if (ro2) ro2.disconnect();
+      container.removeEventListener('pointermove', onMove); container.removeEventListener('pointerleave', onLeave);
+      container.removeEventListener('pointerup', onUp); container.removeEventListener('pointerdown', onDown);
+      cv.remove(); if (grainEl) grainEl.remove();
+      if (LA.on) { o.logo.style.opacity = ''; o.logo.style.webkitMaskImage = ''; o.logo.style.maskImage = ''; }
+    },
+  };
+}
+
+return { create, version: '1.0.0' };
+});
+</script>
+<script type="application/json" id="handoff-files">{"index.html": "<!doctype html>\n<html lang=\"ko\">\n<head>\n<meta charset=\"utf-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n<title>AI WEEK 27<\/title>\n<style>\n  html, body { height: 100%; margin: 0; background: #000; overflow: hidden; }\n  .hero { position: fixed; inset: 0; cursor: crosshair; }\n  /* logo: centred, nudged up slightly for optical balance */\n  .hero .logo { position: absolute; left: 50%; top: 47%; transform: translate(-50%, -50%);\n    width: min(40.85vw, 74.1vh); aspect-ratio: 1633.86 / 316.385; z-index: 1; pointer-events: none; }\n  /* glassmorphism: blur + brighten the moving patterns only inside the letter shapes, then the glass SVG on top */\n  .hero .logo .glass { position: absolute; inset: 0; background: rgba(255,255,255,.7);\n    -webkit-backdrop-filter: blur(6px) saturate(2.2) brightness(1.9); backdrop-filter: blur(6px) saturate(2.2) brightness(1.9);\n    -webkit-mask: url(assets/logo-ai-week27-white.svg) center / 100% 100% no-repeat; mask: url(assets/logo-ai-week27-white.svg) center / 100% 100% no-repeat; }\n  .hero .logo img { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }\n  @media (max-width: 640px) { .hero .logo { width: min(83.6vw, 504px); } }\n<\/style>\n<\/head>\n<body>\n  <section class=\"hero\">\n    <div class=\"logo\" role=\"img\" aria-label=\"AI WEEK 27\">\n      <div class=\"glass\"><\/div>\n      <img src=\"assets/logo-ai-week27-glass.svg\" alt=\"\">\n    <\/div>\n  <\/section>\n\n  <script src=\"ai-week27-field.js\"><\/script>\n  <script>\n    const hero = document.querySelector('.hero');\n    const logo = hero.querySelector('.logo');\n    AIWeek27Field.create(hero, { logo });\n  <\/script>\n<\/body>\n<\/html>\n", "README.md": "# AI WEEK 27 — 메인 비주얼 배경 (개발 전달용)\n\nASCII TOOLS NHN으로 만든 패턴 배경 인터랙션입니다. 외부 라이브러리 없이 Canvas 2D로 동작합니다.\n\n## 파일 구성\n\n| 파일 | 내용 |\n|---|---|\n| `index.html` | 바로 열어 볼 수 있는 데모 (로컬 서버로 열기 권장) |\n| `ai-week27-field.js` | 배경 효과 본체. 의존성 없음, UMD (전역 `AIWeek27Field` / CommonJS / 번들러) |\n| `react-example.jsx` | React 컴포넌트 예시 |\n| `assets/logo-ai-week27-glass.svg` | AI WEEK 27 로고 (시안에 쓰인 유리 버전: 반투명 흰색 채움 + 가장자리 빛, 벡터). 뒤 배경이 흐리게 비치는 효과는 `index.html`의 `.glass` CSS(`backdrop-filter` + 로고 모양 `mask`)로 냅니다 |\n| `assets/logo-ai-week27-white.svg` | AI WEEK 27 로고 (단색 흰색, 벡터) |\n| `assets/patterns/*.svg` | 배경에 쓰이는 패턴 7종 (A·1·0 × 사각·원 6종 + 사선). `currentColor`로 칠해져 있어 색 지정 가능 |\n\n## 실행\n\n```bash\nnpx serve .\n```\n\n`index.html`을 파일로 직접 열어도 동작하지만, 로고 이미지 로딩 때문에 로컬 서버로 여는 것을 권장합니다.\n\n## 사용법\n\n```html\n<section class=\"hero\">\n  <img class=\"logo\" src=\"assets/logo-ai-week27-white.svg\" alt=\"AI WEEK 27\">\n<\/section>\n<script src=\"ai-week27-field.js\"><\/script>\n<script>\n  const field = AIWeek27Field.create(document.querySelector('.hero'), {\n    logo: document.querySelector('.hero .logo'),\n  });\n  // 섹션이 사라질 때: field.destroy();\n<\/script>\n```\n\n- 컨테이너 안 맨 아래에 `<canvas>`가 하나 추가됩니다(`z-index: 0`). 로고·텍스트는 `z-index: 1` 이상으로 올려 주세요.\n- 컨테이너가 `position: static`이면 자동으로 `relative`가 됩니다.\n- 크기 변화는 `ResizeObserver`로 자동 대응합니다. 레이아웃을 바꾼 뒤 강제로 다시 맞추려면 `field.resize()`.\n- `logo`를 넘기면 그 요소 주변에서 패턴이 타원형으로 부드럽게 옅어집니다.\n- 메뉴·헤드카피처럼 글씨가 읽혀야 하는 요소는 `avoid`로 넘기면 그 뒤도 같이 옅어집니다.\n  ```js\n  AIWeek27Field.create(hero, { logo, avoid: '.gnb, .hero-copy' });\n  ```\n- 로고·`avoid` 요소의 크기가 바뀌면(반응형) 자동으로 다시 잽니다. 요소를 새로 추가·삭제했거나 크기 변화 없이 위치만 옮겼다면 `field.refresh()`를 불러 주세요.\n- 링크·버튼·입력창 같은 UI를 클릭할 때는 고리 효과가 생기지 않습니다. 그 밖에 막고 싶은 요소에는 `data-field-ignore` 속성을 붙이면 됩니다.\n- 메뉴·텍스트 등 UI 요소는 `z-index: 1` 이상으로 캔버스 위에 올려 주세요.\n\n## 옵션 (현재 시안 값이 기본값)\n\n| 옵션 | 기본값 | 설명 |\n|---|---|---|\n| `logo` | `null` | 패턴이 옅어질 로고 요소 |\n| `avoid` | `null` | 로고 말고도 패턴이 옅어질 요소들. CSS 선택자 문자열, 요소 하나, 또는 요소 목록 (메뉴·헤드카피 등) |\n| `colors` | `['#00B6FE', '#00E45F']` | 그라데이션 색 (Blue 400 ↔ Green 400). 대각선 방향으로 순환 |\n| `background` | `'#000000'` | 배경색 |\n| `gridColor` | `'rgba(255,255,255,.22)'` | 점 그리드 색. `''`이면 숨김 |\n| `cover` | `0` | 패턴 덩어리가 덮는 화면 비율 (0–1). 열 때마다 배치는 랜덤, 양은 일정 |\n| `flowSpeed` | `0.75` | 덩어리가 흐르는 속도 배율 |\n| `cellDivisor` | `144` | 칸 크기 = 화면 긴 변 ÷ 이 값 |\n| `minCell` / `maxCell` | `6` / `13` | 칸 크기 최소·최대 (px) |\n| `trail` | `true` | 커서가 지나간 자리에 유체처럼 흐르는 패턴 |\n| `ripple` | `true` | 클릭·탭 시 퍼지는 고리 (원형과 네모가 번갈아) |\n| `rippleDuration` | `5300` | 고리가 퍼지는 시간 (ms) |\n| `rippleSize` | `0.1` | 고리 최대 반지름 (화면 대각선 대비) |\n| `rippleWidth` | `0.8` | 고리 두께 (칸 단위) |\n| `maxDpr` | `2` | 레티나 해상도 상한 (성능용) |\n| `grain` | `0` | 화면 전체에 깔리는 필름 그레인 진하기 (예: 0.08, 0이면 끔) |\n| `logoAssemble` | `false` | 로고에 커서가 닿으면 그 부분이 패턴 칸으로 부서졌다가 제자리로 돌아와요 |\n| `logoIntro` | `false` | 켜면 처음 열 때 흩어진 패턴 칸이 모여 로고가 되며 등장해요 |\n| `logoColor` | `'#ffffff'` | 로고를 이루는 패턴 칸 색 |\n\n## 동작 메모\n\n- **배경 흐름:** 3D 값 노이즈(fbm)를 천천히 이동시키고, 매 프레임 상위 `cover` 비율의 칸만 패턴으로 그립니다.\n- **칸 크기:** 4×4 Bayer 행렬로 디더링해서 큰 칸과 작은 점이 섞입니다.\n- **작은 점:** 흩어진 단독 점은 약 4.5초 주기로 나타났다 사라지고, 다른 위치에 다시 생깁니다.\n- **트래킹:** 커서와 클릭할 때 퍼지는 원형·네모 모양에 얇은 꺾쇠 프레임과 실시간 수치 라벨(좌표, 반경, 시간)이 따라붙습니다. 배경 패턴에는 붙지 않습니다.\n- **커서 흐름:** 거친 격자 위의 간이 유체 시뮬레이션(stable fluids)입니다. 커서 흐름과 클릭 고리 모두 배경과 같은 패턴·색 규칙으로 그려집니다.\n- **접근성·모션:** `prefers-reduced-motion: reduce`이면 배경이 멈추고, 상호작용할 때만 다시 그립니다. 캔버스는 `aria-hidden`이므로 로고에 `alt`를 꼭 넣어 주세요.\n- **성능:** 1440×900 기준 약 130×82칸을 매 프레임 그립니다. 화면 밖으로 스크롤되는 섹션이라면 `IntersectionObserver`로 보이지 않을 때 `destroy()` 후 다시 `create()` 하는 것을 권장합니다.\n- **터치:** 컨테이너에 `touch-action: none`이 걸립니다. 스크롤이 필요한 페이지에서 히어로만 쓰는 경우 `trail: false, ripple: false`로 끄거나, `touch-action`을 덮어써 주세요.\n\n- **로고 등장:** `logoAssemble`은 로고 이미지를 캔버스로 읽어 칸으로 나눠요. 로고 파일이 페이지와 같은 출처(같은 서버)에 있어야 해요. 파일을 더블클릭해 `file://`로 열거나 다른 도메인 이미지를 쓰면, 이 효과 없이 로고만 그대로 보여요.\n", "react-example.jsx": "import { useEffect, useRef } from 'react';\nimport AIWeek27Field from './ai-week27-field.js';   // UMD file also works with CommonJS / bundlers\nimport logoUrl from './assets/logo-ai-week27-glass.svg';\n\nexport default function AIWeekHero() {\n  const hero = useRef(null);\n  const logo = useRef(null);\n\n  useEffect(() => {\n    const field = AIWeek27Field.create(hero.current, { logo: logo.current });\n    return () => field.destroy();\n  }, []);\n\n  return (\n    <section ref={hero} style={{ position: 'relative', height: '100vh', background: '#000', overflow: 'hidden' }}>\n      <img ref={logo} src={logoUrl} alt=\"AI WEEK 27\"\n        style={{ position: 'absolute', left: '50%', top: '47%', transform: 'translate(-50%, -50%)',\n                 width: 'min(40.85vw, 74.1vh)', zIndex: 1, pointerEvents: 'none' }} />\n    <\/section>\n  );\n}\n", "assets/logo-ai-week27-glass.svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1633.86 316.385\"><defs><linearGradient id=\"lgGlass\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\"><stop offset=\"0\" stop-color=\"#ffffff\" stop-opacity=\".94\"/><stop offset=\".5\" stop-color=\"#ffffff\" stop-opacity=\".92\"/><stop offset=\"1\" stop-color=\"#ffffff\" stop-opacity=\".9\"/><\/linearGradient><linearGradient id=\"lgEdge\" x1=\"0\" y1=\"0\" x2=\".35\" y2=\"1\"><stop offset=\"0\" stop-color=\"#ffffff\" stop-opacity=\"1\"/><stop offset=\".6\" stop-color=\"#ffffff\" stop-opacity=\".55\"/><stop offset=\"1\" stop-color=\"#ffffff\" stop-opacity=\".85\"/><\/linearGradient><filter id=\"fxGlass\" x=\"-4%\" y=\"-15%\" width=\"108%\" height=\"145%\" color-interpolation-filters=\"sRGB\"><feGaussianBlur in=\"SourceAlpha\" stdDeviation=\"1.6\" result=\"b\"/><feSpecularLighting in=\"b\" surfaceScale=\"1.2\" specularConstant=\".85\" specularExponent=\"24\" lighting-color=\"#ffffff\" result=\"sp\"><feDistantLight azimuth=\"235\" elevation=\"52\"/><\/feSpecularLighting><feComposite in=\"sp\" in2=\"SourceAlpha\" operator=\"in\" result=\"spIn\"/><feComposite in=\"SourceGraphic\" in2=\"spIn\" operator=\"arithmetic\" k1=\"0\" k2=\"1\" k3=\".12\" k4=\"0\" result=\"lit\"/><feGaussianBlur in=\"SourceAlpha\" stdDeviation=\"5\" result=\"sb\"/><feOffset in=\"sb\" dy=\"3\" result=\"so\"/><feFlood flood-color=\"#000000\" flood-opacity=\".22\"/><feComposite in2=\"so\" operator=\"in\" result=\"sh0\"/><feComposite in=\"sh0\" in2=\"SourceAlpha\" operator=\"out\" result=\"sh\"/><feMerge><feMergeNode in=\"sh\"/><feMergeNode in=\"lit\"/><\/feMerge><\/filter><\/defs><path fill=\"url(#lgGlass)\" fill-rule=\"evenodd\" d=\"M300.45 312.82L351.82 312.82L351.82 3.59L300.45 3.59ZM642.52 251.25C642.52 256.45 640.46 261.11 636.41 265.12C632.41 269.07 627.68 270.91 621.53 270.91C615.38 270.91 610.65 269.07 606.52 265.00C602.16 261.12 600.04 256.62 600.04 251.25L600.04 3.59L548.67 3.59L548.67 251.25C548.67 256.45 546.61 261.11 542.56 265.12C538.56 269.07 533.83 270.91 527.68 270.91C521.53 270.91 516.80 269.07 512.68 265.00C508.31 261.12 506.19 256.62 506.19 251.25L506.19 3.59L454.82 3.59L454.82 249.92C454.82 262.51 458.02 273.88 464.35 283.72C470.53 293.35 479.34 301.35 490.55 307.52C501.38 313.49 513.37 316.39 527.68 316.39C541.81 316.39 554.15 313.39 564.36 307.49C567.67 305.58 570.90 303.36 574.18 300.75C577.57 303.39 580.93 305.62 584.40 307.52C595.23 313.49 607.21 316.39 621.53 316.39C635.66 316.39 648.00 313.39 658.21 307.49C669.16 301.16 677.79 293.17 683.89 283.67C690.37 273.11 693.38 262.38 693.38 249.92L693.38 3.59L642.52 3.59ZM776.35 70.95C776.35 64.59 778.74 59.03 783.45 54.43C787.63 50.33 794.17 48.17 802.36 48.17L838.08 48.17L838.08 3.59L794.33 3.59C780.41 3.59 768.77 6.19 758.74 11.54C748.30 17.12 739.82 24.66 733.48 34.06C727.51 43.72 724.48 54.63 724.48 66.49L724.48 312.62L838.58 312.82L838.58 268.23L776.35 268.23L776.35 135.98L838.58 135.98L838.58 91.41L776.35 91.41ZM919.55 70.95C919.55 64.59 921.93 59.03 926.64 54.43C930.83 50.33 937.37 48.17 945.55 48.17L981.27 48.17L981.27 3.59L937.52 3.59C923.61 3.59 911.96 6.19 901.94 11.54C891.49 17.12 883.01 24.66 876.67 34.06C870.70 43.72 867.67 54.63 867.67 66.49L867.67 312.62L981.78 312.82L981.78 268.23L919.55 268.23L919.55 135.98L981.78 135.98L981.78 91.41L919.55 91.41ZM1152.44 3.59L1098.36 3.59L1061.74 77.54L1061.74 3.59L1010.37 3.59L1010.37 312.82L1061.74 312.82L1061.74 160.78L1136.15 311.09L1137.51 312.82L1193.61 312.82L1096.76 116.84ZM1387.61 120.09C1392.13 111.55 1395.48 103.49 1397.86 95.47C1400.57 86.31 1402.00 76.75 1402.00 67.81C1402.00 58.66 1399.94 49.16 1396.12 40.92C1392.46 34.01 1387.73 26.06 1380.47 19.61C1373.87 13.25 1365.85 8.23 1357.36 5.12C1348.63 1.72 1339.30 0.00 1329.64 0.00C1319.23 0.00 1310.02 1.52 1301.47 4.65C1291.92 8.15 1284.37 12.43 1278.40 17.74C1272.15 23.30 1266.87 30.26 1263.09 37.95C1259.13 46.50 1257.28 54.43 1257.28 62.90L1257.28 66.00L1306.64 66.00L1306.64 62.90C1306.64 58.82 1307.61 55.46 1309.47 52.79C1311.92 49.75 1314.66 47.44 1318.10 45.53C1321.73 43.51 1324.75 42.80 1329.64 42.80C1334.30 42.80 1338.30 43.84 1341.53 45.89C1344.63 47.85 1347.34 50.68 1349.60 54.28C1351.82 57.83 1352.64 61.26 1352.64 66.92C1352.64 72.76 1351.69 78.25 1349.80 83.31C1347.97 88.59 1345.62 94.16 1342.42 100.81L1239.97 309.81L1238.50 312.80L1394.12 312.80L1414.55 268.21L1315.04 268.21ZM1452.18 3.59L1452.18 48.62L1553.08 48.62L1425.75 312.82L1484.83 312.82L1633.86 3.59ZM103.02 206.00L144.30 111.63L185.45 205.75ZM146.86 11.44C145.84 9.28 142.76 9.28 141.74 11.44L118.23 61.42L0.00 312.82L53.28 312.82L82.13 250.87L206.29 250.49L235.32 312.82L288.60 312.82Z\"/><path fill=\"none\" stroke=\"url(#lgEdge)\" stroke-width=\"3\" stroke-linejoin=\"round\" d=\"M300.45 312.82L351.82 312.82L351.82 3.59L300.45 3.59ZM642.52 251.25C642.52 256.45 640.46 261.11 636.41 265.12C632.41 269.07 627.68 270.91 621.53 270.91C615.38 270.91 610.65 269.07 606.52 265.00C602.16 261.12 600.04 256.62 600.04 251.25L600.04 3.59L548.67 3.59L548.67 251.25C548.67 256.45 546.61 261.11 542.56 265.12C538.56 269.07 533.83 270.91 527.68 270.91C521.53 270.91 516.80 269.07 512.68 265.00C508.31 261.12 506.19 256.62 506.19 251.25L506.19 3.59L454.82 3.59L454.82 249.92C454.82 262.51 458.02 273.88 464.35 283.72C470.53 293.35 479.34 301.35 490.55 307.52C501.38 313.49 513.37 316.39 527.68 316.39C541.81 316.39 554.15 313.39 564.36 307.49C567.67 305.58 570.90 303.36 574.18 300.75C577.57 303.39 580.93 305.62 584.40 307.52C595.23 313.49 607.21 316.39 621.53 316.39C635.66 316.39 648.00 313.39 658.21 307.49C669.16 301.16 677.79 293.17 683.89 283.67C690.37 273.11 693.38 262.38 693.38 249.92L693.38 3.59L642.52 3.59ZM776.35 70.95C776.35 64.59 778.74 59.03 783.45 54.43C787.63 50.33 794.17 48.17 802.36 48.17L838.08 48.17L838.08 3.59L794.33 3.59C780.41 3.59 768.77 6.19 758.74 11.54C748.30 17.12 739.82 24.66 733.48 34.06C727.51 43.72 724.48 54.63 724.48 66.49L724.48 312.62L838.58 312.82L838.58 268.23L776.35 268.23L776.35 135.98L838.58 135.98L838.58 91.41L776.35 91.41ZM919.55 70.95C919.55 64.59 921.93 59.03 926.64 54.43C930.83 50.33 937.37 48.17 945.55 48.17L981.27 48.17L981.27 3.59L937.52 3.59C923.61 3.59 911.96 6.19 901.94 11.54C891.49 17.12 883.01 24.66 876.67 34.06C870.70 43.72 867.67 54.63 867.67 66.49L867.67 312.62L981.78 312.82L981.78 268.23L919.55 268.23L919.55 135.98L981.78 135.98L981.78 91.41L919.55 91.41ZM1152.44 3.59L1098.36 3.59L1061.74 77.54L1061.74 3.59L1010.37 3.59L1010.37 312.82L1061.74 312.82L1061.74 160.78L1136.15 311.09L1137.51 312.82L1193.61 312.82L1096.76 116.84ZM1387.61 120.09C1392.13 111.55 1395.48 103.49 1397.86 95.47C1400.57 86.31 1402.00 76.75 1402.00 67.81C1402.00 58.66 1399.94 49.16 1396.12 40.92C1392.46 34.01 1387.73 26.06 1380.47 19.61C1373.87 13.25 1365.85 8.23 1357.36 5.12C1348.63 1.72 1339.30 0.00 1329.64 0.00C1319.23 0.00 1310.02 1.52 1301.47 4.65C1291.92 8.15 1284.37 12.43 1278.40 17.74C1272.15 23.30 1266.87 30.26 1263.09 37.95C1259.13 46.50 1257.28 54.43 1257.28 62.90L1257.28 66.00L1306.64 66.00L1306.64 62.90C1306.64 58.82 1307.61 55.46 1309.47 52.79C1311.92 49.75 1314.66 47.44 1318.10 45.53C1321.73 43.51 1324.75 42.80 1329.64 42.80C1334.30 42.80 1338.30 43.84 1341.53 45.89C1344.63 47.85 1347.34 50.68 1349.60 54.28C1351.82 57.83 1352.64 61.26 1352.64 66.92C1352.64 72.76 1351.69 78.25 1349.80 83.31C1347.97 88.59 1345.62 94.16 1342.42 100.81L1239.97 309.81L1238.50 312.80L1394.12 312.80L1414.55 268.21L1315.04 268.21ZM1452.18 3.59L1452.18 48.62L1553.08 48.62L1425.75 312.82L1484.83 312.82L1633.86 3.59ZM103.02 206.00L144.30 111.63L185.45 205.75ZM146.86 11.44C145.84 9.28 142.76 9.28 141.74 11.44L118.23 61.42L0.00 312.82L53.28 312.82L82.13 250.87L206.29 250.49L235.32 312.82L288.60 312.82Z\"/><\/svg>\n", "assets/logo-ai-week27-white.svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1633.86 316.385\" role=\"img\" aria-label=\"AI WEEK 27\"><path fill=\"#fff\" fill-rule=\"evenodd\" d=\"M300.45 312.82L351.82 312.82L351.82 3.59L300.45 3.59ZM642.52 251.25C642.52 256.45 640.46 261.11 636.41 265.12C632.41 269.07 627.68 270.91 621.53 270.91C615.38 270.91 610.65 269.07 606.52 265.00C602.16 261.12 600.04 256.62 600.04 251.25L600.04 3.59L548.67 3.59L548.67 251.25C548.67 256.45 546.61 261.11 542.56 265.12C538.56 269.07 533.83 270.91 527.68 270.91C521.53 270.91 516.80 269.07 512.68 265.00C508.31 261.12 506.19 256.62 506.19 251.25L506.19 3.59L454.82 3.59L454.82 249.92C454.82 262.51 458.02 273.88 464.35 283.72C470.53 293.35 479.34 301.35 490.55 307.52C501.38 313.49 513.37 316.39 527.68 316.39C541.81 316.39 554.15 313.39 564.36 307.49C567.67 305.58 570.90 303.36 574.18 300.75C577.57 303.39 580.93 305.62 584.40 307.52C595.23 313.49 607.21 316.39 621.53 316.39C635.66 316.39 648.00 313.39 658.21 307.49C669.16 301.16 677.79 293.17 683.89 283.67C690.37 273.11 693.38 262.38 693.38 249.92L693.38 3.59L642.52 3.59ZM776.35 70.95C776.35 64.59 778.74 59.03 783.45 54.43C787.63 50.33 794.17 48.17 802.36 48.17L838.08 48.17L838.08 3.59L794.33 3.59C780.41 3.59 768.77 6.19 758.74 11.54C748.30 17.12 739.82 24.66 733.48 34.06C727.51 43.72 724.48 54.63 724.48 66.49L724.48 312.62L838.58 312.82L838.58 268.23L776.35 268.23L776.35 135.98L838.58 135.98L838.58 91.41L776.35 91.41ZM919.55 70.95C919.55 64.59 921.93 59.03 926.64 54.43C930.83 50.33 937.37 48.17 945.55 48.17L981.27 48.17L981.27 3.59L937.52 3.59C923.61 3.59 911.96 6.19 901.94 11.54C891.49 17.12 883.01 24.66 876.67 34.06C870.70 43.72 867.67 54.63 867.67 66.49L867.67 312.62L981.78 312.82L981.78 268.23L919.55 268.23L919.55 135.98L981.78 135.98L981.78 91.41L919.55 91.41ZM1152.44 3.59L1098.36 3.59L1061.74 77.54L1061.74 3.59L1010.37 3.59L1010.37 312.82L1061.74 312.82L1061.74 160.78L1136.15 311.09L1137.51 312.82L1193.61 312.82L1096.76 116.84ZM1387.61 120.09C1392.13 111.55 1395.48 103.49 1397.86 95.47C1400.57 86.31 1402.00 76.75 1402.00 67.81C1402.00 58.66 1399.94 49.16 1396.12 40.92C1392.46 34.01 1387.73 26.06 1380.47 19.61C1373.87 13.25 1365.85 8.23 1357.36 5.12C1348.63 1.72 1339.30 0.00 1329.64 0.00C1319.23 0.00 1310.02 1.52 1301.47 4.65C1291.92 8.15 1284.37 12.43 1278.40 17.74C1272.15 23.30 1266.87 30.26 1263.09 37.95C1259.13 46.50 1257.28 54.43 1257.28 62.90L1257.28 66.00L1306.64 66.00L1306.64 62.90C1306.64 58.82 1307.61 55.46 1309.47 52.79C1311.92 49.75 1314.66 47.44 1318.10 45.53C1321.73 43.51 1324.75 42.80 1329.64 42.80C1334.30 42.80 1338.30 43.84 1341.53 45.89C1344.63 47.85 1347.34 50.68 1349.60 54.28C1351.82 57.83 1352.64 61.26 1352.64 66.92C1352.64 72.76 1351.69 78.25 1349.80 83.31C1347.97 88.59 1345.62 94.16 1342.42 100.81L1239.97 309.81L1238.50 312.80L1394.12 312.80L1414.55 268.21L1315.04 268.21ZM1452.18 3.59L1452.18 48.62L1553.08 48.62L1425.75 312.82L1484.83 312.82L1633.86 3.59ZM103.02 206.00L144.30 111.63L185.45 205.75ZM146.86 11.44C145.84 9.28 142.76 9.28 141.74 11.44L118.23 61.42L0.00 312.82L53.28 312.82L82.13 250.87L206.29 250.49L235.32 312.82L288.60 312.82Z\"/><\/svg>\n", "assets/patterns/1_square.svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 70 70\"><path fill=\"currentColor\" fill-rule=\"evenodd\" d=\"M0,0v70h70V0H0z M48.05,57.75h-0.32c0,0.16-23.55,0.16-23.55,0.16v-4.93h9.23V17.66c-0.64,0.48-1.27,0.95-2.07,1.59 c-0.8,0.48-1.75,1.11-2.7,1.59c-0.95,0.48-1.91,0.95-2.86,1.43c-0.95,0.48-1.75,0.8-2.55,1.11h-0.8V18.3 c2.07-0.95,4.14-1.91,6.2-3.18c2.07-1.11,3.66-2.39,4.77-3.5h5.89v41.2h8.75V57.75z\"/><\/svg>\n", "assets/patterns/diagonal_hatch.svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 70 70\"><g fill=\"currentColor\"><rect x=\"0.0\" y=\"0.0\" width=\"8.75\" height=\"8.75\"/><rect x=\"8.75\" y=\"0.0\" width=\"8.75\" height=\"8.75\"/><rect x=\"35.0\" y=\"0.0\" width=\"8.75\" height=\"8.75\"/><rect x=\"43.75\" y=\"0.0\" width=\"8.75\" height=\"8.75\"/><rect x=\"0.0\" y=\"8.75\" width=\"8.75\" height=\"8.75\"/><rect x=\"26.25\" y=\"8.75\" width=\"8.75\" height=\"8.75\"/><rect x=\"35.0\" y=\"8.75\" width=\"8.75\" height=\"8.75\"/><rect x=\"61.25\" y=\"8.75\" width=\"8.75\" height=\"8.75\"/><rect x=\"17.5\" y=\"17.5\" width=\"8.75\" height=\"8.75\"/><rect x=\"26.25\" y=\"17.5\" width=\"8.75\" height=\"8.75\"/><rect x=\"52.5\" y=\"17.5\" width=\"8.75\" height=\"8.75\"/><rect x=\"61.25\" y=\"17.5\" width=\"8.75\" height=\"8.75\"/><rect x=\"8.75\" y=\"26.25\" width=\"8.75\" height=\"8.75\"/><rect x=\"17.5\" y=\"26.25\" width=\"8.75\" height=\"8.75\"/><rect x=\"43.75\" y=\"26.25\" width=\"8.75\" height=\"8.75\"/><rect x=\"52.5\" y=\"26.25\" width=\"8.75\" height=\"8.75\"/><rect x=\"0.0\" y=\"35.0\" width=\"8.75\" height=\"8.75\"/><rect x=\"8.75\" y=\"35.0\" width=\"8.75\" height=\"8.75\"/><rect x=\"35.0\" y=\"35.0\" width=\"8.75\" height=\"8.75\"/><rect x=\"43.75\" y=\"35.0\" width=\"8.75\" height=\"8.75\"/><rect x=\"0.0\" y=\"43.75\" width=\"8.75\" height=\"8.75\"/><rect x=\"26.25\" y=\"43.75\" width=\"8.75\" height=\"8.75\"/><rect x=\"35.0\" y=\"43.75\" width=\"8.75\" height=\"8.75\"/><rect x=\"61.25\" y=\"43.75\" width=\"8.75\" height=\"8.75\"/><rect x=\"17.5\" y=\"52.5\" width=\"8.75\" height=\"8.75\"/><rect x=\"26.25\" y=\"52.5\" width=\"8.75\" height=\"8.75\"/><rect x=\"52.5\" y=\"52.5\" width=\"8.75\" height=\"8.75\"/><rect x=\"61.25\" y=\"52.5\" width=\"8.75\" height=\"8.75\"/><rect x=\"8.75\" y=\"61.25\" width=\"8.75\" height=\"8.75\"/><rect x=\"17.5\" y=\"61.25\" width=\"8.75\" height=\"8.75\"/><rect x=\"43.75\" y=\"61.25\" width=\"8.75\" height=\"8.75\"/><rect x=\"52.5\" y=\"61.25\" width=\"8.75\" height=\"8.75\"/><\/g><\/svg>\n", "assets/patterns/0_circle.svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 70 70\"><path fill=\"currentColor\" fill-rule=\"evenodd\" d=\"M34.84,15.59c-2.7,0-4.77,1.75-6.2,4.77c-1.43,3.18-2.07,8.11-1.91,14.95v4.3c0,1.27,0,2.55,0.32,3.66L41.36,21 c-1.27-3.66-3.34-5.41-6.36-5.41L34.84,15.59z\"/><path fill=\"currentColor\" fill-rule=\"evenodd\" d=\"M0,35L0,35c0,19.41,15.59,35,35,35l0,0c19.41,0,35-15.59,35-35l0,0C70,15.59,54.41,0,35,0l0,0C15.59,0,0,15.59,0,35z M48.2,45.98c-0.64,3.02-1.59,5.41-2.7,7.48c-1.27,1.91-2.7,3.34-4.45,4.14c-1.75,0.95-3.82,1.43-6.05,1.43s-4.45-0.48-6.05-1.43 c-1.75-0.95-3.18-2.23-4.45-4.14c-1.27-1.91-2.07-4.45-2.7-7.48c-0.64-3.02-0.95-6.68-0.95-10.82c0-8.27,1.27-14.48,3.66-18.3 c2.39-3.98,5.89-5.73,10.5-5.73s7.95,1.91,10.5,5.73c2.39,3.82,3.66,10.02,3.66,18.3S48.84,42.95,48.2,45.98z\"/><path fill=\"currentColor\" fill-rule=\"evenodd\" d=\"M43.11,31.02L43.11,31.02c0-1.59,0-2.86-0.32-3.98L28.32,49.48c0.64,1.59,1.59,3.02,2.55,3.82 c1.11,0.8,2.39,1.27,4.14,1.27c2.7,0,4.93-1.43,6.52-4.45s2.23-7.8,1.91-14.48c0-1.59,0-3.02-0.32-4.45l0,0V31.02z\"/><\/svg>\n", "assets/patterns/A_circle.svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 70 70\"><path fill=\"currentColor\" fill-rule=\"evenodd\" d=\"M35,14.8 L34.36,17.82 L28.64,39.77 L41.2,39.77 L35.64,17.82Z\"/><path fill=\"currentColor\" fill-rule=\"evenodd\" d=\"M0,35L0,35c0,19.41,15.59,35,35,35l0,0c19.41,0,35-15.59,35-35l0,0C70,15.59,54.41,0,35,0l0,0C15.59,0,0,15.59,0,35z M46.14,57.75l-3.5-13.05H27.52l-3.5,13.05h-6.36L31.18,9.07h7.32l14,48.52h-6.52L46.14,57.75z\"/><\/svg>\n", "assets/patterns/1_circle.svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 70 70\"><path fill=\"currentColor\" fill-rule=\"evenodd\" d=\"M0,35L0,35c0,19.41,15.59,35,35,35l0,0c19.41,0,35-15.59,35-35l0,0C70,15.59,54.41,0,35,0l0,0C15.59,0,0,15.59,0,35z M47.73,57.91H24.18v-4.93h9.23V17.66l0,0c-0.64,0.48-1.27,0.95-2.07,1.59c-0.8,0.48-1.75,1.11-2.7,1.59 c-0.95,0.48-1.91,0.95-2.86,1.43c-0.95,0.48-1.75,0.8-2.55,1.11h-0.8V18.3c2.07-0.95,4.14-1.91,6.2-3.18 c2.07-1.11,3.66-2.39,4.77-3.5h5.89v41.2h8.75v4.93L47.73,57.91z\"/><\/svg>\n", "assets/patterns/0_square.svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 70 70\"><path fill=\"currentColor\" fill-rule=\"evenodd\" d=\"M43.11,30.86c0-1.43-0.16-2.7-0.32-3.82L28.16,49.48c0.64,1.75,1.43,3.02,2.55,3.82c1.11,0.8,2.39,1.11,4.14,1.11 c2.7,0,4.93-1.59,6.52-4.61s2.23-7.95,2.07-14.64c0-1.59-0.16-3.02-0.32-4.45V30.86z\"/><path fill=\"currentColor\" fill-rule=\"evenodd\" d=\"M34.84,15.43c-2.7,0-4.93,1.59-6.36,4.93c-1.43,3.18-2.23,8.27-1.91,14.95c0,1.59,0,3.02,0,4.3s0,2.55,0.32,3.66 l14.48-22.43C40.09,17.18,37.86,15.43,34.84,15.43z\"/><path fill=\"currentColor\" fill-rule=\"evenodd\" d=\"M0,0v70h70V0H0z M48.2,45.98c-0.64,3.02-1.59,5.41-2.7,7.32c-1.27,1.91-2.7,3.34-4.45,4.14S37.23,58.7,35,58.7 s-4.3-0.48-6.05-1.27c-1.75-0.8-3.18-2.23-4.45-4.14c-1.11-1.91-2.07-4.45-2.7-7.32c-0.64-3.02-0.95-6.68-0.95-10.82 c0-8.43,1.27-14.48,3.66-18.45c2.39-3.98,5.89-5.89,10.5-5.89s8.11,1.91,10.5,5.89s3.66,10.02,3.66,18.45S48.84,42.95,48.2,45.98z\"/><\/svg>\n", "assets/patterns/A_square.svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 70 70\"><path fill=\"currentColor\" fill-rule=\"evenodd\" d=\"M34.92,14.8 L34.28,17.82 L28.56,39.77 L41.12,39.77 L35.56,17.82Z\"/><path fill=\"currentColor\" fill-rule=\"evenodd\" d=\"M0,0v70h70V0H0z M46.06,57.75l-3.5-13.05H27.44l-3.5,13.05h-6.36L31.1,9.07h7.32l14,48.52H45.9L46.06,57.75z\"/><\/svg>\n"}</script>
+<script>
+(() => {
+  const stage = document.getElementById('stage'), logo = document.getElementById('logo');
+  AIWeek27Field.create(stage, { logo });
+
+  /* developer hand-off: the same field script + demo page + logo + pattern SVGs + README, zipped */
+  const btn = document.getElementById('dl'), label = btn.textContent;
+  const flash = (t, ms) => { btn.textContent = t; setTimeout(() => { btn.textContent = label; }, ms || 2400); };
+  (async () => {
+    let dl = null;
+    try { dl = window.claude && await window.claude.use('downloads'); } catch (e) {}
+    btn.hidden = false;   // 공유용 HTML: without the Claude viewer the zip is saved as a normal browser download
+    btn.addEventListener('click', async () => {
+      btn.disabled = true; btn.textContent = '파일 묶는 중…';
+      try {
+        if (typeof JSZip === 'undefined') await new Promise((ok, no) => { const sc = document.createElement('script'); sc.src = 'https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js'; sc.onload = ok; sc.onerror = no; document.head.appendChild(sc); });
+        const zip = new JSZip(), root = zip.folder('AI-WEEK27-web');
+        root.file('ai-week27-field.js', document.getElementById('ai-week27-field').textContent.replace(/^\n/, ''));
+        const files = JSON.parse(document.getElementById('handoff-files').textContent);
+        for (const [path, text] of Object.entries(files)) root.file(path, text);
+        const blob = await zip.generateAsync({ type: 'blob', compression: 'DEFLATE' });
+        if (dl) await dl.save({ filename: 'AI-WEEK27-web.zip', data: blob });
+        else { const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'AI-WEEK27-web.zip'; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 4000); }
+        flash('저장했어요');
+      } catch (e) {
+        const c = e && e.code;
+        if (c === 'declined') flash(label, 10);
+        else if (c === 'rate_limited') flash('잠시 후 다시 눌러 주세요');
+        else if (c === 'unavailable' || c === 'not_granted' || c === 'capability_disabled' || c === 'extension_not_enabled') { flash('이 화면에서는 저장할 수 없어요', 3200); }
+        else flash('저장하지 못했어요. 다시 눌러 주세요', 3200);
+      } finally { btn.disabled = false; }
+    });
+  })();
+})();
+</script>
+
+</body></html>
