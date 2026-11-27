@@ -355,11 +355,11 @@ function create(container, options) {
       const dx = (ptr.x - ptr.lx) / cell, dy = (ptr.y - ptr.ly) / cell, sp = Math.hypot(dx, dy);
       if (sp > .01) {   // splat along the whole segment so fast moves leave a continuous trail
         const n = Math.min(40, Math.ceil(sp / 1.2)), amt = Math.min(1, .35 + sp / n * .15 * cell / 12);
-        for (let q = 1; q <= n; q++) { const f = q / n; F.splat((ptr.lx + (ptr.x - ptr.lx) * f) / cell, (ptr.ly + (ptr.y - ptr.ly) * f) / cell, dx / n * .42 * Math.min(n, 3), dy / n * .42 * Math.min(n, 3), 1.45 * 12 / cell, amt); }
+        for (let q = 1; q <= n; q++) { const f = q / n; F.splat((ptr.lx + (ptr.x - ptr.lx) * f) / cell, (ptr.ly + (ptr.y - ptr.ly) * f) / cell, dx / n * .21 * Math.min(n, 3), dy / n * .21 * Math.min(n, 3), 1.2 * 12 / cell, amt); }
       }
       ptr.lx = ptr.x; ptr.ly = ptr.y;
     }
-    F.step(.99, RM ? .93 : .984);
+    F.step(.99, RM ? .93 : .976);
     for (let k = ripples.length - 1; k >= 0; k--) if (pnow - ripples[k].t0 > o.rippleDuration) ripples.splice(k, 1);
 
     ctx.fillStyle = o.background; ctx.fillRect(0, 0, W, H);
