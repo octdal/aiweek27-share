@@ -1,6 +1,5 @@
 # AI WEEK 27 공유 페이지
 
-- 첫 화면: https://octdal.github.io/aiweek27-share/
 - ASCII TOOLS NHN: https://octdal.github.io/aiweek27-share/ascii-tools.html
 - AI WEEK27 웹 시안: https://octdal.github.io/aiweek27-share/aiweek27.html
 
